@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/samber/do/v2"
+	"log/slog"
 
 	"tcb-be/pkg/common/api"
 	"tcb-be/pkg/common/errors"
@@ -42,6 +43,7 @@ func (m *merchantService) List(ctx context.Context, req dto.ListMerchant) (api.I
 func (m *merchantService) Create(ctx context.Context, req dto.CreateMerchant) (api.IResponse, error) {
 	cnt, err := m.merchantRepo.Count(ctx, query.Simple().Equal("code", req.Code))
 	if err != nil {
+		slog.ErrorContext(ctx, "error when call merchantRepo.Count", "error", err, "code", req.Code)
 		return nil, err
 	}
 	if cnt != 0 {
@@ -51,6 +53,7 @@ func (m *merchantService) Create(ctx context.Context, req dto.CreateMerchant) (a
 		Code: req.Code,
 	}
 	if err := m.merchantRepo.Create(ctx, merchant); err != nil {
+		slog.ErrorContext(ctx, "error when call merchantRepo.Create", "error", err, "merchant", merchant)
 		return nil, err
 	}
 	return api.Success(mapper.MerchantToDTO(merchant)), nil

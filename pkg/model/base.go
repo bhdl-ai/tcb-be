@@ -13,9 +13,9 @@ type IModel interface {
 type Model struct {
 	ID        uint `gorm:"primarykey"`
 	CreatedAt time.Time
-	CreatedBy string
+	CreatedBy string `gorm:"type:VARCHAR(255)"`
 	UpdatedAt time.Time
-	UpdatedBy string
+	UpdatedBy string         `gorm:"type:VARCHAR(255)"`
 	DeletedAt gorm.DeletedAt `gorm:"index"`
 }
 

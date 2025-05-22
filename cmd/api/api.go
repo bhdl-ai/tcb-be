@@ -3,8 +3,11 @@ package api
 import (
 	"context"
 	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v4/middleware"
 	"github.com/samber/do/v2"
+	slogecho "github.com/samber/slog-echo"
 	"github.com/spf13/cobra"
+	"log/slog"
 
 	"tcb-be/cmd/api/controller"
 	"tcb-be/pkg/common/api"
@@ -31,12 +34,18 @@ func runAPI(ctx context.Context) error {
 	service.Inject(di)
 
 	e := echo.New()
+	e.Validator = api.Validator()
+
+	e.Use(middleware.CORS())
+	e.Use(middleware.Recover())
+	e.Use(slogecho.New(slog.Default()))
 
 	route := e.Group("/api")
 
 	// Register controllers
 	controllers := []api.Controller{
 		controller.NewMerchantController(di),
+		controller.NewStorageController(di),
 	}
 	for _, c := range controllers {
 		c.Register(route)
