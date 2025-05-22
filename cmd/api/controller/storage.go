@@ -24,6 +24,19 @@ func (s *storageController) Register(g *echo.Group) {
 	g.POST("/file", s.Upload)
 }
 
+// Upload
+//
+//	@title		Upload API
+//	@summary	Upload API
+//	@id			upload-file
+//	@tags		Storage
+//	@accept		mpfd
+//	@produce	json
+//	@param		file		formData	file	true	"file"
+//	@param		description	formData	string	false	"description"
+//	@success	200			{object}	api.Response[dto.File]
+//	@failure	400			{object}	api.Response[dto.File]
+//	@router		/storage/file [post]
 func (s *storageController) Upload(c echo.Context) error {
 	return api.Execute(c, s.storageService.UploadFile)
 }

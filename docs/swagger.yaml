@@ -1,0 +1,172 @@
+basePath: /api
+definitions:
+  api.Metadata:
+    properties:
+      code:
+        type: integer
+      error:
+        type: string
+      limit:
+        type: integer
+      message:
+        type: string
+      order:
+        type: string
+      page:
+        description: start from 1
+        type: integer
+      total:
+        type: integer
+      total_page:
+        type: integer
+    type: object
+  api.Response-array_dto_Merchant:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Merchant'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  api.Response-dto_File:
+    properties:
+      data:
+        $ref: '#/definitions/dto.File'
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  api.Response-dto_Merchant:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Merchant'
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  dto.CreateMerchant:
+    properties:
+      code:
+        type: string
+    required:
+    - code
+    type: object
+  dto.File:
+    properties:
+      created_at:
+        type: integer
+      created_by:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      path:
+        type: string
+      updated_at:
+        type: integer
+      updated_by:
+        type: string
+    type: object
+  dto.Merchant:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: integer
+      created_by:
+        type: string
+      id:
+        type: integer
+      updated_at:
+        type: integer
+      updated_by:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: TCB BE API
+  title: TCB Backend API
+  version: "1.0"
+paths:
+  /merchant:
+    get:
+      consumes:
+      - application/json
+      operationId: list-merchant
+      parameters:
+      - description: MerchantCode
+        in: query
+        name: code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Merchant'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Merchant'
+      summary: List Merchant API
+      tags:
+      - Merchant
+    post:
+      consumes:
+      - application/json
+      operationId: create-merchant
+      parameters:
+      - description: CreateMerchantRequest
+        in: body
+        name: merchant
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMerchant'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-dto_Merchant'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-dto_Merchant'
+      summary: Create Merchant API
+      tags:
+      - Merchant
+  /storage/file:
+    post:
+      consumes:
+      - multipart/form-data
+      operationId: upload-file
+      parameters:
+      - description: file
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: description
+        in: formData
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-dto_File'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-dto_File'
+      summary: Upload API
+      tags:
+      - Storage
+swagger: "2.0"
