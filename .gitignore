@@ -13,6 +13,7 @@
 
 # Dependency directories (remove the comment below if you use Go modules)
 vendor/
+build/
 
 # Go workspace file
 go.work
