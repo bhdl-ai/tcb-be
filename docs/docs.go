@@ -15,7 +15,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/merchant": {
+        "/health": {
             "get": {
                 "consumes": [
                     "application/json"
@@ -24,67 +24,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "Merchant"
+                    "Health"
                 ],
-                "summary": "List Merchant API",
-                "operationId": "list-merchant",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "MerchantCode",
-                        "name": "code",
-                        "in": "query"
-                    }
-                ],
+                "summary": "Health Check API",
+                "operationId": "health-check",
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/api.Response-array_dto_Merchant"
+                            "$ref": "#/definitions/api.Response-any"
                         }
                     },
-                    "400": {
-                        "description": "Bad Request",
+                    "500": {
+                        "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/api.Response-array_dto_Merchant"
-                        }
-                    }
-                }
-            },
-            "post": {
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Merchant"
-                ],
-                "summary": "Create Merchant API",
-                "operationId": "create-merchant",
-                "parameters": [
-                    {
-                        "description": "CreateMerchantRequest",
-                        "name": "merchant",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/dto.CreateMerchant"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/api.Response-dto_Merchant"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/api.Response-dto_Merchant"
+                            "$ref": "#/definitions/api.Response-any"
                         }
                     }
                 }
@@ -166,15 +120,10 @@ const docTemplate = `{
                 }
             }
         },
-        "api.Response-array_dto_Merchant": {
+        "api.Response-any": {
             "type": "object",
             "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/dto.Merchant"
-                    }
-                },
+                "data": {},
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
                 }
@@ -188,28 +137,6 @@ const docTemplate = `{
                 },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
-                }
-            }
-        },
-        "api.Response-dto_Merchant": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/dto.Merchant"
-                },
-                "metadata": {
-                    "$ref": "#/definitions/api.Metadata"
-                }
-            }
-        },
-        "dto.CreateMerchant": {
-            "type": "object",
-            "required": [
-                "code"
-            ],
-            "properties": {
-                "code": {
-                    "type": "string"
                 }
             }
         },
@@ -233,29 +160,6 @@ const docTemplate = `{
                 },
                 "path": {
                     "type": "string"
-                },
-                "updated_at": {
-                    "type": "integer"
-                },
-                "updated_by": {
-                    "type": "string"
-                }
-            }
-        },
-        "dto.Merchant": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "string"
-                },
-                "created_at": {
-                    "type": "integer"
-                },
-                "created_by": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
                 },
                 "updated_at": {
                     "type": "integer"

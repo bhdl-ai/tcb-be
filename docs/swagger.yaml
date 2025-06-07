@@ -20,12 +20,9 @@ definitions:
       total_page:
         type: integer
     type: object
-  api.Response-array_dto_Merchant:
+  api.Response-any:
     properties:
-      data:
-        items:
-          $ref: '#/definitions/dto.Merchant'
-        type: array
+      data: {}
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
@@ -35,20 +32,6 @@ definitions:
         $ref: '#/definitions/dto.File'
       metadata:
         $ref: '#/definitions/api.Metadata'
-    type: object
-  api.Response-dto_Merchant:
-    properties:
-      data:
-        $ref: '#/definitions/dto.Merchant'
-      metadata:
-        $ref: '#/definitions/api.Metadata'
-    type: object
-  dto.CreateMerchant:
-    properties:
-      code:
-        type: string
-    required:
-    - code
     type: object
   dto.File:
     properties:
@@ -69,21 +52,6 @@ definitions:
       updated_by:
         type: string
     type: object
-  dto.Merchant:
-    properties:
-      code:
-        type: string
-      created_at:
-        type: integer
-      created_by:
-        type: string
-      id:
-        type: integer
-      updated_at:
-        type: integer
-      updated_by:
-        type: string
-    type: object
 host: localhost:8080
 info:
   contact: {}
@@ -91,55 +59,25 @@ info:
   title: TCB Backend API
   version: "1.0"
 paths:
-  /merchant:
+  /health:
     get:
       consumes:
       - application/json
-      operationId: list-merchant
-      parameters:
-      - description: MerchantCode
-        in: query
-        name: code
-        type: string
+      operationId: health-check
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/api.Response-array_dto_Merchant'
-        "400":
-          description: Bad Request
+            $ref: '#/definitions/api.Response-any'
+        "500":
+          description: Internal Server Error
           schema:
-            $ref: '#/definitions/api.Response-array_dto_Merchant'
-      summary: List Merchant API
+            $ref: '#/definitions/api.Response-any'
+      summary: Health Check API
       tags:
-      - Merchant
-    post:
-      consumes:
-      - application/json
-      operationId: create-merchant
-      parameters:
-      - description: CreateMerchantRequest
-        in: body
-        name: merchant
-        required: true
-        schema:
-          $ref: '#/definitions/dto.CreateMerchant'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/api.Response-dto_Merchant'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/api.Response-dto_Merchant'
-      summary: Create Merchant API
-      tags:
-      - Merchant
+      - Health
   /storage/file:
     post:
       consumes:

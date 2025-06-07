@@ -2,12 +2,13 @@ package api
 
 import (
 	"context"
+	"log/slog"
+
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/samber/do/v2"
 	slogecho "github.com/samber/slog-echo"
 	"github.com/spf13/cobra"
-	"log/slog"
 
 	"tcb-be/cmd/api/controller"
 	"tcb-be/pkg/common/api"
@@ -26,11 +27,11 @@ var Cmd = &cobra.Command{
 	},
 }
 
-//	@title			TCB Backend API
-//	@version		1.0
-//	@description	TCB BE API
-//	@host			localhost:8080
-//	@basePath		/api
+// @title			TCB Backend API
+// @version		1.0
+// @description	TCB BE API
+// @host			localhost:8080
+// @basePath		/api
 func runAPI(ctx context.Context) error {
 	di := do.New()
 	config.Inject(di)
@@ -49,7 +50,6 @@ func runAPI(ctx context.Context) error {
 
 	// Register controllers
 	controllers := []api.Controller{
-		controller.NewMerchantController(di),
 		controller.NewStorageController(di),
 		controller.NewSwaggerController(di),
 		controller.NewHealthController(di),
