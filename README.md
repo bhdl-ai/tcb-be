@@ -10,11 +10,6 @@
 
 ### Install
 
-Install go swag
-
-```bash
-go install github.com/swaggo/swag/cmd/swag@latest
-```
 Generate swagger docs
 
 ```bash
