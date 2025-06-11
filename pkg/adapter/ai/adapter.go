@@ -1,11 +1,15 @@
 package ai
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
 	"io"
 	"net/http"
+	"strings"
+
+	"github.com/samber/do/v2"
 
 	"tcb-be/pkg/common/errors"
 	"tcb-be/pkg/config"
@@ -13,15 +17,24 @@ import (
 
 type Adapter interface {
 	History(ctx context.Context, req ListHistory) (History, error)
+	FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error)
 }
 
 const (
-	historyEndpoint = "/history"
+	historyEndpoint            = "/history"
+	selectFeatureAgentEndpoint = "/select_feature_agent/stream"
 )
 
 type aiAdapter struct {
 	conf   config.AI
 	client *http.Client
+}
+
+func NewAdapter(di do.Injector) (Adapter, error) {
+	return &aiAdapter{
+		conf:   do.MustInvoke[config.AI](di),
+		client: &http.Client{},
+	}, nil
 }
 
 func sendRequest[T any](ctx context.Context, client *http.Client, method, url string, data any) (*T, error) {
@@ -43,7 +56,7 @@ func sendRequest[T any](ctx context.Context, client *http.Client, method, url st
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, errors.New("error from AI service: " + resp.Status)
+		return nil, errors.New("status code : %v", resp.StatusCode)
 	}
 	var result T
 	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
@@ -57,6 +70,61 @@ func (a *aiAdapter) History(ctx context.Context, req ListHistory) (History, erro
 	return sendRequest[History](ctx, a.client, http.MethodPost, url, req)
 }
 
-func (a *aiAdapter) FeatureSelect(ctx context.Context, req FeatureSelection) (FeatureSelectionResponse, error) {
-	url := a.conf.BaseURL + "/feature-select"
+func sendSSERequest(ctx context.Context, client *http.Client, method, url string, data any) (chan SSE, chan struct{}, error) {
+	var reader io.Reader
+	if data != nil {
+		reqRaw, err := json.Marshal(data)
+		if err != nil {
+			return nil, nil, err
+		}
+		reader = bytes.NewBuffer(reqRaw)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, url, reader)
+	if err != nil {
+		return nil, nil, err
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, nil, errors.New("status code : %v", resp.StatusCode)
+	}
+
+	sseChan := make(chan SSE)
+	doneChan := make(chan struct{})
+
+	go func() {
+		defer close(sseChan)
+		defer close(doneChan)
+		reader := bufio.NewReader(resp.Body)
+		for {
+			line, err := reader.ReadString('\n')
+			if err != nil {
+				if err == io.EOF {
+					break
+				}
+				return
+			}
+			line = strings.TrimPrefix(line, "data: ")
+			if len(line) == 0 || line == "\n" {
+				continue
+			}
+			if line == "[DONE]\n" {
+				break
+			}
+			var now SSE
+			if err := json.Unmarshal([]byte(line), &now); err != nil {
+				return
+			}
+			sseChan <- now
+		}
+	}()
+
+	return sseChan, doneChan, nil
+}
+
+func (a *aiAdapter) FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + selectFeatureAgentEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
 }

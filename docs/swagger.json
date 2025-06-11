@@ -9,6 +9,53 @@
     "host": "localhost:8080",
     "basePath": "/api",
     "paths": {
+        "/ai/feature-select": {
+            "post": {
+                "description": "Perform feature selection using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Feature Selection",
+                "operationId": "feature-select",
+                "parameters": [
+                    {
+                        "description": "Feature Selection Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ai.FeatureSelection"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/health": {
             "get": {
                 "consumes": [
@@ -84,6 +131,34 @@
         }
     },
     "definitions": {
+        "ai.FeatureSelection": {
+            "type": "object",
+            "properties": {
+                "agent_config": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "message": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "product_config": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "stream_tokens": {
+                    "type": "boolean"
+                },
+                "thread_id": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
         "api.Metadata": {
             "type": "object",
             "properties": {
@@ -128,6 +203,17 @@
             "properties": {
                 "data": {
                     "$ref": "#/definitions/dto.File"
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "api.Response-string": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "string"
                 },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"

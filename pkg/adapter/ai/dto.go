@@ -17,3 +17,8 @@ type FeatureSelection struct {
 }
 
 type FeatureSelectionResponse any
+
+type SSE struct {
+	Type    string
+	Content any
+}
