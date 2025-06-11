@@ -18,11 +18,17 @@ import (
 type Adapter interface {
 	FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error)
 	History(ctx context.Context, req ListHistory) (*HistoryResponse, error)
+	TrainModelAgent(ctx context.Context, data TrainModelAgent) (chan SSE, chan struct{}, error)
+	FeedBack(ctx context.Context, data FeedBack) (any, error)
+	Inference(ctx context.Context, data Inference) (any, error)
 }
 
 const (
 	historyEndpoint            = "/history"
 	selectFeatureAgentEndpoint = "/select_feature_agent/stream"
+	trainModelAgentEndpoint    = "/train_model_agent/stream"
+	feedBackEndpoint           = "/feedback"
+	inferenceEndpoint          = "/inference"
 )
 
 type aiAdapter struct {
@@ -127,4 +133,19 @@ func sendSSERequest(ctx context.Context, client *http.Client, method, url string
 func (a *aiAdapter) FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error) {
 	url := a.conf.BaseURL + selectFeatureAgentEndpoint
 	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) TrainModelAgent(ctx context.Context, data TrainModelAgent) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + trainModelAgentEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) FeedBack(ctx context.Context, data FeedBack) (any, error) {
+	url := a.conf.BaseURL + feedBackEndpoint
+	return sendRequest[any](ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) Inference(ctx context.Context, data Inference) (any, error) {
+	url := a.conf.BaseURL + inferenceEndpoint
+	return sendRequest[any](ctx, a.client, http.MethodPost, url, data)
 }

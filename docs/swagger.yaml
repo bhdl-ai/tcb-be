@@ -19,6 +19,70 @@ definitions:
       user_id:
         type: string
     type: object
+  ai.FeedBack:
+    properties:
+      key:
+        type: string
+      kwargs:
+        additionalProperties: {}
+        type: object
+      run_id:
+        type: string
+      score:
+        type: number
+    type: object
+  ai.History:
+    properties:
+      content:
+        type: string
+      custom_data: {}
+      response_metadata: {}
+      run_id: {}
+      tool_call_id:
+        type: string
+      tool_calls:
+        items: {}
+        type: array
+      type:
+        type: string
+    type: object
+  ai.Inference:
+    properties:
+      customer_id_list:
+        items:
+          type: string
+        type: array
+      model_id:
+        type: string
+    type: object
+  ai.TrainModelAgent:
+    properties:
+      agent_config:
+        additionalProperties: {}
+        type: object
+      max_depth:
+        type: integer
+      message:
+        type: string
+      min_samples_leaf:
+        type: integer
+      min_samples_split:
+        type: integer
+      model:
+        type: string
+      model_training_config:
+        additionalProperties: {}
+        type: object
+      product_config:
+        additionalProperties: {}
+        type: object
+      stream_tokens:
+        type: boolean
+      thread_id:
+        type: string
+      user_id:
+        type: string
+    type: object
   api.Metadata:
     properties:
       code:
@@ -42,6 +106,15 @@ definitions:
   api.Response-any:
     properties:
       data: {}
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  api.Response-array_ai_History:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/ai.History'
+        type: array
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
@@ -114,6 +187,123 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-string'
       summary: Feature Selection
+      tags:
+      - AI
+  /ai/feedback:
+    post:
+      consumes:
+      - application/json
+      description: Submit feedback for AI interactions
+      operationId: ai-feedback
+      parameters:
+      - description: Feedback Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/ai.FeedBack'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-any'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: AI Feedback
+      tags:
+      - AI
+  /ai/history:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve AI interaction history
+      operationId: ai-history
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-array_ai_History'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: Get AI History
+      tags:
+      - AI
+  /ai/inference:
+    post:
+      consumes:
+      - application/json
+      description: Perform inference using AI
+      operationId: ai-inference
+      parameters:
+      - description: Inference Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/ai.Inference'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-any'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: AI Inference
+      tags:
+      - AI
+  /ai/train-model-agent:
+    post:
+      consumes:
+      - application/json
+      description: Train a model agent using AI
+      operationId: train-model-agent
+      parameters:
+      - description: Train Model Agent Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/ai.TrainModelAgent'
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: Train Model Agent
       tags:
       - AI
   /health:

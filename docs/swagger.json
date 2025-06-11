@@ -56,6 +56,183 @@
                 }
             }
         },
+        "/ai/feedback": {
+            "post": {
+                "description": "Submit feedback for AI interactions",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "AI Feedback",
+                "operationId": "ai-feedback",
+                "parameters": [
+                    {
+                        "description": "Feedback Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ai.FeedBack"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-any"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/ai/history": {
+            "get": {
+                "description": "Retrieve AI interaction history",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Get AI History",
+                "operationId": "ai-history",
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_ai_History"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/ai/inference": {
+            "post": {
+                "description": "Perform inference using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "AI Inference",
+                "operationId": "ai-inference",
+                "parameters": [
+                    {
+                        "description": "Inference Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ai.Inference"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-any"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/ai/train-model-agent": {
+            "post": {
+                "description": "Train a model agent using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Train Model Agent",
+                "operationId": "train-model-agent",
+                "parameters": [
+                    {
+                        "description": "Train Model Agent Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ai.TrainModelAgent"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/health": {
             "get": {
                 "consumes": [
@@ -159,6 +336,100 @@
                 }
             }
         },
+        "ai.FeedBack": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "kwargs": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "run_id": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": "number"
+                }
+            }
+        },
+        "ai.History": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "custom_data": {},
+                "response_metadata": {},
+                "run_id": {},
+                "tool_call_id": {
+                    "type": "string"
+                },
+                "tool_calls": {
+                    "type": "array",
+                    "items": {}
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "ai.Inference": {
+            "type": "object",
+            "properties": {
+                "customer_id_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "model_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "ai.TrainModelAgent": {
+            "type": "object",
+            "properties": {
+                "agent_config": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "max_depth": {
+                    "type": "integer"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "min_samples_leaf": {
+                    "type": "integer"
+                },
+                "min_samples_split": {
+                    "type": "integer"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "model_training_config": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "product_config": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "stream_tokens": {
+                    "type": "boolean"
+                },
+                "thread_id": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
         "api.Metadata": {
             "type": "object",
             "properties": {
@@ -193,6 +464,20 @@
             "type": "object",
             "properties": {
                 "data": {},
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "api.Response-array_ai_History": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/ai.History"
+                    }
+                },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
                 }

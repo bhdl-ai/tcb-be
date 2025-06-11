@@ -1,5 +1,9 @@
 package ai
 
+type SSE struct {
+	Type    string
+	Content any
+}
 type ListHistory struct {
 	ThreadID string `json:"thread_id"`
 }
@@ -29,7 +33,28 @@ type FeatureSelection struct {
 
 type FeatureSelectionResponse any
 
-type SSE struct {
-	Type    string
-	Content any
+type TrainModelAgent struct {
+	Message             string         `json:"message"`
+	Model               string         `json:"model"`
+	ThreadID            string         `json:"thread_id"`
+	UserID              string         `json:"user_id"`
+	AgentConfig         map[string]any `json:"agent_config"`
+	ProductConfig       map[string]any `json:"product_config"`
+	StreamTokens        bool           `json:"stream_tokens"`
+	ModelTrainingConfig map[string]any `json:"model_training_config"`
+	MaxDepth            int            `json:"max_depth"`
+	MinSamplesLeaf      int            `json:"min_samples_leaf"`
+	MinSamplesSplit     int            `json:"min_samples_split"`
+}
+
+type FeedBack struct {
+	RunID  string         `json:"run_id"`
+	Key    string         `json:"key"`
+	Score  float64        `json:"score"`
+	KWArgs map[string]any `json:"kwargs"`
+}
+
+type Inference struct {
+	ModelID        string   `json:"model_id"`
+	CustomerIDList []string `json:"customer_id_list"`
 }
