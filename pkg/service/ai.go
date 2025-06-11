@@ -18,6 +18,7 @@ type AIService interface {
 	TrainModelAgent(c echo.Context, req ai.TrainModelAgent) (api.IResponse, error)
 	FeedBack(ctx context.Context, req ai.FeedBack) (api.IResponse, error)
 	Inference(ctx context.Context, req ai.Inference) (api.IResponse, error)
+	Info(ctx context.Context) (api.IResponse, error)
 }
 
 type aiService struct {
@@ -96,6 +97,15 @@ func (a *aiService) Inference(ctx context.Context, req ai.Inference) (api.IRespo
 	resp, err := a.aiAdapter.Inference(ctx, req)
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call aiAdapter.Inference", "error", err)
+		return nil, err
+	}
+	return api.Success(resp), nil
+}
+
+func (a *aiService) Info(ctx context.Context) (api.IResponse, error) {
+	resp, err := a.aiAdapter.Info(ctx)
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call aiAdapter.Info", "error", err)
 		return nil, err
 	}
 	return api.Success(resp), nil

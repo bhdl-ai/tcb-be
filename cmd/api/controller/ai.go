@@ -24,7 +24,9 @@ func (a *aiController) Register(g *echo.Group) {
 	g.POST("/feature-select", a.FeatureSelect)
 	g.POST("/train-model-agent", a.TrainModelAgent)
 	g.GET("/history", a.History)
-
+	g.POST("/feedback", a.FeedBack)
+	g.POST("/inference", a.Inference)
+	g.GET("/info", a.Info)
 }
 
 // FeatureSelect godoc
@@ -109,4 +111,20 @@ func (a *aiController) FeedBack(c echo.Context) error {
 //	@Router			/ai/inference [post]
 func (a *aiController) Inference(c echo.Context) error {
 	return api.Execute(c, a.aiService.Inference)
+}
+
+// Info godoc
+//
+//	@Summary		Get AI Info
+//	@Description	Retrieve information about the AI service
+//	@ID				ai-info
+//	@Tags			AI
+//	@Accept			json
+//	@Produce		json
+//	@Success		200	{object}	api.Response[ai.InfoResponse]	"Success Response"
+//	@Failure		400	{object}	api.Response[string]			"Bad Request"
+//	@Failure		500	{object}	api.Response[string]			"Internal Server Error"
+//	@Router			/ai/info [get]
+func (a *aiController) Info(c echo.Context) error {
+	return api.ExecuteInfo(c, a.aiService.Info)
 }

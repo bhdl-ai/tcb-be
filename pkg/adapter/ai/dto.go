@@ -58,3 +58,15 @@ type Inference struct {
 	ModelID        string   `json:"model_id"`
 	CustomerIDList []string `json:"customer_id_list"`
 }
+
+type AgentInfo struct {
+	Key         string `json:"key"`
+	Description string `json:"description"`
+}
+
+type InfoResponse struct {
+	Agents       []AgentInfo `json:"agents"`
+	Models       []string    `json:"models"`
+	DefaultAgent string      `json:"default_agent"`
+	DefaultModel string      `json:"default_model"`
+}

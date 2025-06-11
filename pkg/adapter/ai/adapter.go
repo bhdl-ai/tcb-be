@@ -21,6 +21,7 @@ type Adapter interface {
 	TrainModelAgent(ctx context.Context, data TrainModelAgent) (chan SSE, chan struct{}, error)
 	FeedBack(ctx context.Context, data FeedBack) (any, error)
 	Inference(ctx context.Context, data Inference) (any, error)
+	Info(ctx context.Context) (*InfoResponse, error)
 }
 
 const (
@@ -29,6 +30,7 @@ const (
 	trainModelAgentEndpoint    = "/train_model_agent/stream"
 	feedBackEndpoint           = "/feedback"
 	inferenceEndpoint          = "/inference"
+	infoEndpoint               = "/info"
 )
 
 type aiAdapter struct {
@@ -52,7 +54,7 @@ func sendRequest[T any](ctx context.Context, client *http.Client, method, url st
 		}
 		reader = bytes.NewBuffer(reqRaw)
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, reader)
+	req, err := http.NewRequestWithContext(ctx, method, url, reader)
 	if err != nil {
 		return nil, err
 	}
@@ -148,4 +150,9 @@ func (a *aiAdapter) FeedBack(ctx context.Context, data FeedBack) (any, error) {
 func (a *aiAdapter) Inference(ctx context.Context, data Inference) (any, error) {
 	url := a.conf.BaseURL + inferenceEndpoint
 	return sendRequest[any](ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) Info(ctx context.Context) (*InfoResponse, error) {
+	url := a.conf.BaseURL + infoEndpoint
+	return sendRequest[InfoResponse](ctx, a.client, http.MethodGet, url, nil)
 }

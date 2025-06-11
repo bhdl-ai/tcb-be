@@ -192,6 +192,42 @@ const docTemplate = `{
                 }
             }
         },
+        "/ai/info": {
+            "get": {
+                "description": "Retrieve information about the AI service",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Get AI Info",
+                "operationId": "ai-info",
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-ai_InfoResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/ai/train-model-agent": {
             "post": {
                 "description": "Train a model agent using AI",
@@ -314,6 +350,17 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "ai.AgentInfo": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "key": {
+                    "type": "string"
+                }
+            }
+        },
         "ai.FeatureSelection": {
             "type": "object",
             "properties": {
@@ -395,6 +442,29 @@ const docTemplate = `{
                 }
             }
         },
+        "ai.InfoResponse": {
+            "type": "object",
+            "properties": {
+                "agents": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/ai.AgentInfo"
+                    }
+                },
+                "default_agent": {
+                    "type": "string"
+                },
+                "default_model": {
+                    "type": "string"
+                },
+                "models": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "ai.TrainModelAgent": {
             "type": "object",
             "properties": {
@@ -463,6 +533,17 @@ const docTemplate = `{
                 },
                 "total_page": {
                     "type": "integer"
+                }
+            }
+        },
+        "api.Response-ai_InfoResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/ai.InfoResponse"
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
                 }
             }
         },
