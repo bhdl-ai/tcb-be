@@ -11,6 +11,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"tcb-be/cmd/api/controller"
+	"tcb-be/pkg/adapter"
 	"tcb-be/pkg/common/api"
 	"tcb-be/pkg/config"
 	"tcb-be/pkg/connection"
@@ -36,6 +37,7 @@ func runAPI(ctx context.Context) error {
 	di := do.New()
 	config.Inject(di)
 	connection.Inject(di)
+	adapter.Inject(di)
 	repository.Inject(di)
 	service.Inject(di)
 
@@ -53,6 +55,7 @@ func runAPI(ctx context.Context) error {
 		controller.NewStorageController(di),
 		controller.NewSwaggerController(di),
 		controller.NewHealthController(di),
+		controller.NewAIController(di),
 	}
 	for _, c := range controllers {
 		c.Register(route)

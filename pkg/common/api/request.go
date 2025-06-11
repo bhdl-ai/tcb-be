@@ -33,6 +33,11 @@ func Execute[DTO any](c echo.Context, h Handler[DTO]) error {
 	return Serve(c, resp, err)
 }
 
+func ExecuteInfo(c echo.Context, h func(ctx context.Context) (IResponse, error)) error {
+	resp, err := h(c.Request().Context())
+	return Serve(c, resp, err)
+}
+
 func ExecuteEcho[DTO any](c echo.Context, h EchoHandler[DTO]) error {
 	var dto DTO
 	if err := c.Bind(&dto); err != nil {
