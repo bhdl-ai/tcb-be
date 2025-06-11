@@ -31,6 +31,6 @@ jobs:
           git stash
           git pull
           /usr/local/go/bin/go mod tidy
-          /usr/bin/make build
+          /usr/bin/make build-all
           sudo systemctl restart tcb-be
         EOF
