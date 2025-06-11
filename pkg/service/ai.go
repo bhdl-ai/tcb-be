@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"log/slog"
 
 	"github.com/labstack/echo/v4"
@@ -13,6 +14,7 @@ import (
 
 type AIService interface {
 	FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.IResponse, error)
+	History(ctx context.Context, req ai.ListHistory) (api.IResponse, error)
 }
 
 type aiService struct {
@@ -25,18 +27,14 @@ func NewAIService(di do.Injector) (AIService, error) {
 	}, nil
 }
 
-// FeatureSelect godoc
-//	@Summary		Feature Selection
-//	@Description	Perform feature selection using AI
-//	@ID				feature-select
-//	@Tags			AI
-//	@Accept			json
-//	@Produce		text/event-stream
-//	@Param			request	body		ai.FeatureSelection		true	"Feature Selection Request"
-//	@Success		200		{object}	api.Response[string]	"Success Response"
-//	@Failure		400		{object}	api.Response[string]	"Bad Request"
-//	@Failure		500		{object}	api.Response[string]	"Internal Server Error"
-//	@Router			/ai/feature-select [post]
+func (a *aiService) History(ctx context.Context, req ai.ListHistory) (api.IResponse, error) {
+	resp, err := a.aiAdapter.History(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return api.Success(resp.Messages), nil
+}
+
 func (a *aiService) FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.IResponse, error) {
 	ctx := c.Request().Context()
 	w := c.Response()

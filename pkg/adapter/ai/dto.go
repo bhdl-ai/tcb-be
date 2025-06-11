@@ -4,7 +4,18 @@ type ListHistory struct {
 	ThreadID string `json:"thread_id"`
 }
 
-type History any
+type HistoryResponse struct {
+	Messages []History `json:"messages"`
+}
+type History struct {
+	Type             string `json:"type"`
+	Content          string `json:"content"`
+	ToolCalls        []any  `json:"tool_calls"`
+	ToolCallID       string `json:"tool_call_id"`
+	RunID            any    `json:"run_id"`
+	ResponseMetadata any    `json:"response_metadata"`
+	CustomData       any    `json:"custom_data"`
+}
 
 type FeatureSelection struct {
 	Message       string         `json:"message"`

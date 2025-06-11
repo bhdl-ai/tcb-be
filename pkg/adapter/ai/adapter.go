@@ -16,8 +16,8 @@ import (
 )
 
 type Adapter interface {
-	History(ctx context.Context, req ListHistory) (History, error)
 	FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error)
+	History(ctx context.Context, req ListHistory) (*HistoryResponse, error)
 }
 
 const (
@@ -65,9 +65,9 @@ func sendRequest[T any](ctx context.Context, client *http.Client, method, url st
 	return &result, nil
 }
 
-func (a *aiAdapter) History(ctx context.Context, req ListHistory) (History, error) {
+func (a *aiAdapter) History(ctx context.Context, req ListHistory) (*HistoryResponse, error) {
 	url := a.conf.BaseURL + historyEndpoint
-	return sendRequest[History](ctx, a.client, http.MethodPost, url, req)
+	return sendRequest[HistoryResponse](ctx, a.client, http.MethodPost, url, req)
 }
 
 func sendSSERequest(ctx context.Context, client *http.Client, method, url string, data any) (chan SSE, chan struct{}, error) {
