@@ -31,7 +31,6 @@ var Cmd = &cobra.Command{
 // @title			TCB Backend API
 // @version		1.0
 // @description	TCB BE API
-// @host			https://be.bhdl.tech/
 // @basePath		/api
 func runAPI(ctx context.Context) error {
 	di := do.New()
