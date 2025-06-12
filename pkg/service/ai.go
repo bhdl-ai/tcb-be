@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
 
 	"github.com/labstack/echo/v4"
@@ -9,6 +10,7 @@ import (
 
 	"tcb-be/pkg/adapter/ai"
 	"tcb-be/pkg/common/api"
+	"tcb-be/pkg/common/utility"
 	"tcb-be/pkg/dto"
 )
 
@@ -48,9 +50,23 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}) (api.I
 		case <-close:
 			return api.Success("ok"), nil
 		case sse := <-sseChan:
+
 			data := dto.SSE{
 				Event: sse.Type,
 				Data:  sse.Content,
+			}
+			if sse.Type == "message" {
+				messageData, err := utility.MapToStruct[ai.MessageContent](sse.Content)
+				if err == nil {
+					if messageData.Type == "tool" {
+						var contentJson any
+						if err := json.Unmarshal([]byte(messageData.Content.(string)), &contentJson); err == nil {
+							messageData.Content = contentJson
+						}
+					}
+					data.Data = messageData
+				}
+
 			}
 			if err := data.Write(w); err != nil {
 				return nil, err

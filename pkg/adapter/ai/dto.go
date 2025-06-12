@@ -4,6 +4,17 @@ type SSE struct {
 	Type    string
 	Content any
 }
+
+type MessageContent struct {
+	Type             string `json:"type"`
+	Content          any    `json:"content"`
+	ToolCalls        []any  `json:"tool_calls"`
+	ToolCallID       any    `json:"tool_call_id"`
+	RunID            string `json:"run_id"`
+	ResponseMetadata any    `json:"response_metadata"`
+	CustomData       any    `json:"custom_data"`
+}
+
 type ListHistory struct {
 	ThreadID string `json:"thread_id"`
 }

@@ -5,4 +5,5 @@ import "github.com/samber/do/v2"
 func Inject(di do.Injector) {
 	do.Provide(di, NewStorageService)
 	do.Provide(di, NewAIService)
+	do.Provide(di, NewChartService)
 }
