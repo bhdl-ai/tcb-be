@@ -275,6 +275,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/chart": {
+            "post": {
+                "description": "Get chart by feature",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Chart"
+                ],
+                "summary": "Get chart by feature",
+                "parameters": [
+                    {
+                        "description": "Get chart by feature",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetCharts"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_ChartData"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_ChartData"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_ChartData"
+                        }
+                    }
+                }
+            }
+        },
         "/health": {
             "get": {
                 "consumes": [
@@ -570,6 +616,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_ChartData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.ChartData"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-dto_File": {
             "type": "object",
             "properties": {
@@ -589,6 +649,33 @@ const docTemplate = `{
                 },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "dto.ChartData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {}
+                    }
+                },
+                "feature": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/enum.ChartType"
+                    }
                 }
             }
         },
@@ -620,6 +707,65 @@ const docTemplate = `{
                     "type": "string"
                 }
             }
+        },
+        "dto.GetChart": {
+            "type": "object",
+            "properties": {
+                "feature": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "name": {
+                    "type": "string",
+                    "default": "example-name"
+                }
+            }
+        },
+        "dto.GetCharts": {
+            "type": "object",
+            "properties": {
+                "charts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.GetChart"
+                    }
+                }
+            }
+        },
+        "enum.ChartType": {
+            "type": "string",
+            "enum": [
+                "line-chart",
+                "time-series-plot",
+                "histogram",
+                "box-plot",
+                "bar-chart",
+                "pie-chart",
+                "geo-map",
+                "heat-map",
+                "scatter-plot",
+                "stacked-bar-chart",
+                "rfm-scatter-plot",
+                "tree-map",
+                "none"
+            ],
+            "x-enum-varnames": [
+                "LineChart",
+                "TimeSeriesPlot",
+                "Histogram",
+                "BoxPlot",
+                "BarChart",
+                "PieChart",
+                "GeoMap",
+                "HeatMap",
+                "ScatterPlot",
+                "StackedBarChart",
+                "RFMScatterPlot",
+                "TreeMap",
+                "NoneChart"
+            ]
         }
     }
 }`

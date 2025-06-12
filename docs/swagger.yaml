@@ -147,6 +147,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_ChartData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ChartData'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-dto_File:
     properties:
       data:
@@ -160,6 +169,24 @@ definitions:
         type: string
       metadata:
         $ref: '#/definitions/api.Metadata'
+    type: object
+  dto.ChartData:
+    properties:
+      data:
+        items:
+          items: {}
+          type: array
+        type: array
+      feature:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      type:
+        items:
+          $ref: '#/definitions/enum.ChartType'
+        type: array
     type: object
   dto.File:
     properties:
@@ -180,6 +207,53 @@ definitions:
       updated_by:
         type: string
     type: object
+  dto.GetChart:
+    properties:
+      feature:
+        items:
+          type: string
+        type: array
+      name:
+        default: example-name
+        type: string
+    type: object
+  dto.GetCharts:
+    properties:
+      charts:
+        items:
+          $ref: '#/definitions/dto.GetChart'
+        type: array
+    type: object
+  enum.ChartType:
+    enum:
+    - line-chart
+    - time-series-plot
+    - histogram
+    - box-plot
+    - bar-chart
+    - pie-chart
+    - geo-map
+    - heat-map
+    - scatter-plot
+    - stacked-bar-chart
+    - rfm-scatter-plot
+    - tree-map
+    - none
+    type: string
+    x-enum-varnames:
+    - LineChart
+    - TimeSeriesPlot
+    - Histogram
+    - BoxPlot
+    - BarChart
+    - PieChart
+    - GeoMap
+    - HeatMap
+    - ScatterPlot
+    - StackedBarChart
+    - RFMScatterPlot
+    - TreeMap
+    - NoneChart
 info:
   contact: {}
   description: TCB BE API
@@ -358,6 +432,36 @@ paths:
       summary: Train Model Agent
       tags:
       - AI
+  /chart:
+    post:
+      consumes:
+      - application/json
+      description: Get chart by feature
+      parameters:
+      - description: Get chart by feature
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.GetCharts'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_ChartData'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_ChartData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_ChartData'
+      summary: Get chart by feature
+      tags:
+      - Chart
   /health:
     get:
       consumes:

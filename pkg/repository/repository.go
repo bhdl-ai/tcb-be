@@ -2,8 +2,9 @@ package repository
 
 import (
 	"context"
-	"github.com/samber/do/v2"
 	"log/slog"
+
+	"github.com/samber/do/v2"
 
 	"gorm.io/gorm"
 
@@ -13,33 +14,32 @@ import (
 	"tcb-be/pkg/common/logic/query/pagination"
 	"tcb-be/pkg/common/logic/query/preload"
 	"tcb-be/pkg/connection"
-	"tcb-be/pkg/model"
 )
 
 type TransactionKey string
 
 const txKey TransactionKey = "_tx"
 
-type IRepository[T model.IModel] interface {
+type IRepository[T any] interface {
 	DB(ctx context.Context) *gorm.DB
 	Create(ctx context.Context, data T) error
 	CreateMany(ctx context.Context, data []T, batchSize int) error
 	Save(ctx context.Context, data T) error
 	Update(ctx context.Context, data map[string]interface{}, model T) error
 	FindByID(ctx context.Context, id uint, preloads ...preload.Applier) (T, error)
-	FindByGUID(ctx context.Context, guid string, preloads ...preload.Applier) (T, error)
 	FindFirst(ctx context.Context, q query.Applier, preloads ...preload.Applier) (T, error)
 	FindMany(ctx context.Context, q query.Applier, p *pagination.Page, preloads ...preload.Applier) ([]T, error)
+	FindAll(ctx context.Context, q query.Applier, preloads ...preload.Applier) ([]T, error)
 	Count(ctx context.Context, q query.Applier, preloads ...preload.Applier) (int64, error)
 	Delete(ctx context.Context, q query.Applier) error
 	BeginTX(ctx context.Context, fn func(ctx context.Context) error) error
 }
 
-type Repository[T model.IModel] struct {
+type Repository[T any] struct {
 	db *gorm.DB
 }
 
-func NewRepository[T model.IModel](di do.Injector) (Repository[T], error) {
+func NewRepository[T any](di do.Injector) (Repository[T], error) {
 	conn, err := do.Invoke[*connection.Postgres](di)
 	if err != nil {
 		return Repository[T]{}, err
@@ -56,18 +56,10 @@ func (r *Repository[T]) DB(ctx context.Context) *gorm.DB {
 }
 
 func (r *Repository[T]) Create(ctx context.Context, data T) error {
-	user := ctx_key.GetUser(ctx)
-	data.SetCreatedBy(user)
-	data.SetUpdatedBy(user)
 	return r.DB(ctx).Model(data).Create(data).Error
 }
 
 func (r *Repository[T]) CreateMany(ctx context.Context, data []T, batchSize int) error {
-	user := ctx_key.GetUser(ctx)
-	for i := range data {
-		data[i].SetCreatedBy(user)
-		data[i].SetUpdatedBy(user)
-	}
 	return r.DB(ctx).Model(data).CreateInBatches(data, batchSize).Error
 }
 
@@ -79,8 +71,6 @@ func (r *Repository[T]) Update(ctx context.Context, data map[string]interface{},
 }
 
 func (r *Repository[T]) Save(ctx context.Context, data T) error {
-	user := ctx_key.GetUser(ctx)
-	data.SetUpdatedBy(user)
 	db := r.DB(ctx)
 	return db.Save(data).Error
 }
@@ -92,18 +82,6 @@ func (r *Repository[T]) FindByID(ctx context.Context, id uint, preloads ...prelo
 		db = p.ApplyPreload(db)
 	}
 	if err := db.Where("id = ?", id).First(&data).Error; err != nil {
-		return data, err
-	}
-	return data, nil
-}
-
-func (r *Repository[T]) FindByGUID(ctx context.Context, guid string, preloads ...preload.Applier) (T, error) {
-	var data T
-	db := r.DB(ctx).Model(data)
-	for _, p := range preloads {
-		db = p.ApplyPreload(db)
-	}
-	if err := db.Where("guid = ?", guid).First(&data).Error; err != nil {
 		return data, err
 	}
 	return data, nil
@@ -133,6 +111,19 @@ func (r *Repository[T]) Count(ctx context.Context, q query.Applier, preloads ...
 		return 0, err
 	}
 	return total, nil
+}
+
+func (r *Repository[T]) FindAll(ctx context.Context, q query.Applier, preloads ...preload.Applier) ([]T, error) {
+	db := r.DB(ctx).Model(new(T))
+	db = q.ApplyQuery(db)
+	for _, pl := range preloads {
+		db = pl.ApplyPreload(db)
+	}
+	var res []T
+	if err := db.Find(&res).Error; err != nil {
+		return nil, err
+	}
+	return res, nil
 }
 
 func (r *Repository[T]) FindMany(ctx context.Context, q query.Applier, p *pagination.Page, preloads ...preload.Applier) ([]T, error) {
