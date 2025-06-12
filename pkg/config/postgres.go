@@ -8,6 +8,7 @@ type Postgres struct {
 	User     string `mapstructure:"POSTGRES_USER"`
 	Password string `mapstructure:"POSTGRES_PASSWORD"`
 	DB       string `mapstructure:"POSTGRES_DB"`
+	Debug    bool   `mapstructure:"POSTGRES_DEBUG"`
 }
 
 func (p Postgres) DSN() string {

@@ -48,5 +48,8 @@ func NewPostgres(di do.Injector) (*Postgres, error) {
 	if err != nil {
 		return nil, err
 	}
+	if conf.Debug {
+		db = db.Debug()
+	}
 	return &Postgres{db: db}, nil
 }
