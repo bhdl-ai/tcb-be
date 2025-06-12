@@ -156,10 +156,26 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_Thread:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Thread'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-dto_File:
     properties:
       data:
         $ref: '#/definitions/dto.File'
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  api.Response-dto_Thread:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Thread'
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
@@ -187,6 +203,13 @@ definitions:
         items:
           $ref: '#/definitions/enum.ChartType'
         type: array
+    type: object
+  dto.CreateThread:
+    properties:
+      name:
+        type: string
+    required:
+    - name
     type: object
   dto.File:
     properties:
@@ -223,6 +246,15 @@ definitions:
         items:
           $ref: '#/definitions/dto.GetChart'
         type: array
+    type: object
+  dto.Thread:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      thread_id:
+        type: string
     type: object
   enum.ChartType:
     enum:
@@ -510,4 +542,73 @@ paths:
       summary: Upload API
       tags:
       - Storage
+  /thread:
+    get:
+      consumes:
+      - application/json
+      description: List threads
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Name
+        in: query
+        name: name
+        type: string
+      - description: Thread ID
+        in: query
+        name: thread_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Thread'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Thread'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Thread'
+      summary: List threads
+      tags:
+      - Thread
+    post:
+      consumes:
+      - application/json
+      description: Create thread
+      parameters:
+      - description: Create thread
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateThread'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/api.Response-dto_Thread'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-dto_Thread'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-dto_Thread'
+      summary: Create thread
+      tags:
+      - Thread
 swagger: "2.0"
