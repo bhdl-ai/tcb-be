@@ -2,7 +2,10 @@ package service
 
 import (
 	"context"
+	"log/slog"
+
 	"github.com/samber/do/v2"
+
 	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/dto"
 	"tcb-be/pkg/mapper"
@@ -13,6 +16,7 @@ import (
 
 type ProductService interface {
 	List(ctx context.Context, req dto.ListProduct) (api.IResponse, error)
+	ListCategory(ctx context.Context) (api.IResponse, error)
 }
 
 type productService struct {
@@ -33,4 +37,13 @@ func (s *productService) List(ctx context.Context, req dto.ListProduct) (api.IRe
 		return nil, err
 	}
 	return api.Success(tlf.Map(products, mapper.ProductToDTO)).WithMessage("success"), nil
+}
+
+func (s *productService) ListCategory(ctx context.Context) (api.IResponse, error) {
+	c, err := s.productRepo.ListCategory(ctx)
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call ListCategory", "error", err)
+		return nil, err
+	}
+	return api.Success(c).WithMessage("ok"), nil
 }

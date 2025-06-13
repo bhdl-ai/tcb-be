@@ -183,6 +183,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_string:
+    properties:
+      data:
+        items:
+          type: string
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-dto_File:
     properties:
       data:
@@ -731,6 +740,25 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-array_dto_Product'
       summary: List products
+      tags:
+      - Product
+  /product/category:
+    get:
+      consumes:
+      - application/json
+      operationId: list-product-categories
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_string'
+      summary: List product categories
       tags:
       - Product
   /storage/file:
