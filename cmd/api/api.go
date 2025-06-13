@@ -43,7 +43,7 @@ func runAPI(ctx context.Context) error {
 	e := echo.New()
 	e.Validator = api.Validator()
 
-	e.Use(middleware.CORS())
+	//e.Use(middleware.CORS())
 	e.Use(middleware.Recover())
 	e.Use(slogecho.New(slog.Default()))
 
