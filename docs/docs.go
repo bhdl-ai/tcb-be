@@ -1174,17 +1174,20 @@ const docTemplate = `{
         "dto.ExtractSchema": {
             "type": "object",
             "required": [
-                "database_name",
-                "dsn"
+                "dsn",
+                "type"
             ],
             "properties": {
-                "database_name": {
+                "catalog": {
                     "type": "string"
                 },
                 "dsn": {
                     "type": "string"
                 },
                 "schema": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }

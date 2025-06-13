@@ -331,15 +331,17 @@ definitions:
     type: object
   dto.ExtractSchema:
     properties:
-      database_name:
+      catalog:
         type: string
       dsn:
         type: string
       schema:
         type: string
+      type:
+        type: string
     required:
-    - database_name
     - dsn
+    - type
     type: object
   dto.File:
     properties:
