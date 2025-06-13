@@ -51,6 +51,7 @@ func runAPI(ctx context.Context) error {
 
 	// Register controllers
 	controllers := []api.Controller{
+		controller.NewProductController(di),
 		controller.NewStorageController(di),
 		controller.NewSwaggerController(di),
 		controller.NewHealthController(di),
