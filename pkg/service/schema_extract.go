@@ -2,14 +2,16 @@ package service
 
 import (
 	"context"
-	"strings"
 
 	"github.com/samber/do/v2"
+	"gorm.io/driver/mysql"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 
 	"tcb-be/pkg/common/api"
 	"tcb-be/pkg/common/errors"
+	"tcb-be/pkg/common/logic/query"
+	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/dto"
 )
 
@@ -24,52 +26,54 @@ func NewSchemaExtractService(di do.Injector) (SchemaExtractService, error) {
 	return &schemaExtractService{}, nil
 }
 
-func getDBType(dsn string) (string, error) {
-	parts := strings.Split(dsn, "://")
-	if len(parts) < 2 {
-		return "", errors.BadRequest("invalid dsn format")
-	}
-	return parts[0], nil
-}
-
 func (s *schemaExtractService) Extract(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error) {
-	dbType, err := getDBType(req.DSN)
+	res, err := extractDB(req)
 	if err != nil {
 		return nil, err
 	}
-	switch dbType {
-	case "mysql":
-	case "postgresql":
-		res, err := extractPostgres(ctx, req)
-		if err != nil {
-			return nil, err
-		}
-		return api.Success(res).WithMessage("success"), nil
-
-	}
-	return nil, errors.BadRequest("unsupported database type: %s", dbType)
+	return api.Success(res).WithMessage("success"), nil
 }
 
-func extractPostgres(ctx context.Context, req dto.ExtractSchema) (any, error) {
-	db, err := gorm.Open(postgres.Open(req.DSN), &gorm.Config{})
+func extractDB(req dto.ExtractSchema) (*dto.Schema, error) {
+	name := ""
+	var dialect gorm.Dialector
+	switch req.Type {
+	case "mysql":
+		name = req.Schema
+		dialect = mysql.Open(req.DSN)
+	case "postgresql", "pq":
+		name = req.Catalog + "." + req.Schema
+		dialect = postgres.Open(req.DSN)
+	default:
+		return nil, errors.BadRequest("unsupported(yet) database type: %s", req.Type)
+	}
+	db, err := gorm.Open(dialect, &gorm.Config{})
 	if err != nil {
 		return nil, err
 	}
+	db = db.Debug()
+	q := query.Simple().Equal("table_schema", req.Schema).Equal("table_type", "BASE TABLE").Equal("table_catalog", req.Catalog)
 	tableNames := make([]string, 0)
-	if err := db.Table("information_schema.tables").
-		Where("table_catalog = ?", req.DatabaseName).
-		Where("table_type = ?", "BASE TABLE").
-		Where("table_schema = ?", req.Schema).Pluck("table_name", &tableNames).Error; err != nil {
+	if err := q.ApplyQuery(db.Table("information_schema.tables")).Pluck("table_name", &tableNames).Error; err != nil {
 		return nil, err
 	}
 	var cols []dto.DBCol
-	if err := db.Table("information_schema.columns").
-		Where("table_schema = ?", req.Schema).
-		Where("table_name IN ?", tableNames).Find(&cols).Error; err != nil {
-		return nil, err
+	q = query.Simple().Equal("table_schema", req.Schema).In("table_name", tableNames).Equal("table_catalog", req.Catalog)
+	if req.Type == "mysql" {
+		var mSQLCols []dto.DBColMySQL
+		if err := q.ApplyQuery(db.Table("information_schema.columns")).Find(&mSQLCols).Error; err != nil {
+			return nil, err
+		}
+		cols = tlf.Map(mSQLCols, func(c dto.DBColMySQL) dto.DBCol {
+			return dto.DBCol(c)
+		})
+	} else {
+		if err := q.ApplyQuery(db.Table("information_schema.columns")).Find(&cols).Error; err != nil {
+			return nil, err
+		}
 	}
-	res := dto.Schema{
-		Name:       req.DatabaseName,
+	res := &dto.Schema{
+		Name:       name,
 		TableNames: tableNames,
 		Tables:     make(map[string]*dto.SchemaTable),
 	}

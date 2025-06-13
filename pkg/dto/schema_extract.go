@@ -1,15 +1,22 @@
 package dto
 
 type ExtractSchema struct {
-	DSN          string `json:"dsn" validate:"required"`
-	DatabaseName string `json:"database_name" validate:"required"`
-	Schema       string `json:"schema"`
+	Type    string `json:"type" validate:"required"`
+	DSN     string `json:"dsn" validate:"required"`
+	Catalog string `json:"catalog"`
+	Schema  string `json:"schema"`
 }
 
 type DBCol struct {
 	TableName  string `json:"table_name"`
 	ColumnName string `json:"column_name"`
 	DataType   string `json:"data_type"`
+}
+
+type DBColMySQL struct {
+	TableName  string `json:"table_name" gorm:"column:TABLE_NAME"`
+	ColumnName string `json:"column_name" gorm:"column:COLUMN_NAME"`
+	DataType   string `json:"data_type" gorm:"column:DATA_TYPE"`
 }
 
 type Schema struct {
