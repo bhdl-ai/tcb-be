@@ -156,6 +156,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_Customer:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Customer'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_Thread:
     properties:
       data:
@@ -210,6 +219,78 @@ definitions:
         type: string
     required:
     - name
+    type: object
+  dto.Customer:
+    properties:
+      age:
+        type: integer
+      avg_balance:
+        type: number
+      avg_bill_pay_amt:
+        type: number
+      cash_wd_freq:
+        type: integer
+      cc_limit_util: {}
+      churn_risk:
+        type: number
+      clv_score:
+        type: number
+      day_time:
+        type: string
+      days_since_push:
+        type: integer
+      declined_offer_cat:
+        type: string
+      ecom_pos_ratio:
+        type: number
+      geo_region:
+        type: string
+      household_size:
+        type: string
+      income_tier:
+        type: string
+      investments_aum:
+        type: number
+      marital_status:
+        type: string
+      mobile_login_freq:
+        type: integer
+      monthly_salary:
+        type: number
+      mortgage_outstanding:
+        type: number
+      occupation:
+        type: string
+      offer_accepts:
+        type: integer
+      offer_ctr:
+        type: number
+      offer_fatigue:
+        type: number
+      overseas_share:
+        type: number
+      peer_cluster_vec: {}
+      preferred_channel:
+        type: string
+      preferred_language:
+        type: string
+      price_sensitivity: {}
+      products: {}
+      propensity_scores:
+        type: string
+      rt_spending_trigger:
+        type: boolean
+      season_flag:
+        type: string
+      tenure_years:
+        type: integer
+      top_mcc:
+        type: string
+      usage_journey: {}
+      user_id:
+        type: string
+      weather:
+        type: string
     type: object
   dto.File:
     properties:
@@ -494,6 +575,43 @@ paths:
       summary: Get chart by feature
       tags:
       - Chart
+  /customer:
+    get:
+      consumes:
+      - application/json
+      description: List all customers
+      operationId: list-customers
+      parameters:
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Number of items per page (default 10)
+        in: query
+        name: pageSize
+        type: integer
+      - description: Customer ID to filter by
+        in: query
+        name: customer_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Customer'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: List Customers
+      tags:
+      - Customer
   /health:
     get:
       consumes:

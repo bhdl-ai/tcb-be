@@ -321,6 +321,62 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer": {
+            "get": {
+                "description": "List all customers",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customer"
+                ],
+                "summary": "List Customers",
+                "operationId": "list-customers",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page number (default 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of items per page (default 10)",
+                        "name": "pageSize",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Customer ID to filter by",
+                        "name": "customer_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Customer"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/health": {
             "get": {
                 "consumes": [
@@ -735,6 +791,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_Customer": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Customer"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_Thread": {
             "type": "object",
             "properties": {
@@ -816,6 +886,112 @@ const docTemplate = `{
             ],
             "properties": {
                 "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.Customer": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "avg_balance": {
+                    "type": "number"
+                },
+                "avg_bill_pay_amt": {
+                    "type": "number"
+                },
+                "cash_wd_freq": {
+                    "type": "integer"
+                },
+                "cc_limit_util": {},
+                "churn_risk": {
+                    "type": "number"
+                },
+                "clv_score": {
+                    "type": "number"
+                },
+                "day_time": {
+                    "type": "string"
+                },
+                "days_since_push": {
+                    "type": "integer"
+                },
+                "declined_offer_cat": {
+                    "type": "string"
+                },
+                "ecom_pos_ratio": {
+                    "type": "number"
+                },
+                "geo_region": {
+                    "type": "string"
+                },
+                "household_size": {
+                    "type": "string"
+                },
+                "income_tier": {
+                    "type": "string"
+                },
+                "investments_aum": {
+                    "type": "number"
+                },
+                "marital_status": {
+                    "type": "string"
+                },
+                "mobile_login_freq": {
+                    "type": "integer"
+                },
+                "monthly_salary": {
+                    "type": "number"
+                },
+                "mortgage_outstanding": {
+                    "type": "number"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "offer_accepts": {
+                    "type": "integer"
+                },
+                "offer_ctr": {
+                    "type": "number"
+                },
+                "offer_fatigue": {
+                    "type": "number"
+                },
+                "overseas_share": {
+                    "type": "number"
+                },
+                "peer_cluster_vec": {},
+                "preferred_channel": {
+                    "type": "string"
+                },
+                "preferred_language": {
+                    "type": "string"
+                },
+                "price_sensitivity": {},
+                "products": {},
+                "propensity_scores": {
+                    "type": "string"
+                },
+                "rt_spending_trigger": {
+                    "type": "boolean"
+                },
+                "season_flag": {
+                    "type": "string"
+                },
+                "tenure_years": {
+                    "type": "integer"
+                },
+                "top_mcc": {
+                    "type": "string"
+                },
+                "usage_journey": {},
+                "user_id": {
+                    "type": "string"
+                },
+                "weather": {
                     "type": "string"
                 }
             }

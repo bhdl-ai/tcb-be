@@ -7,4 +7,5 @@ func Inject(di do.Injector) {
 	do.Provide(di, NewAIService)
 	do.Provide(di, NewChartService)
 	do.Provide(di, NewThreadService)
+	do.Provide(di, NewCustomerService)
 }

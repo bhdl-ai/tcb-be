@@ -6,4 +6,5 @@ func Inject(di do.Injector) {
 	do.Provide(di, NewFileRepository)
 	do.Provide(di, NewUserFeatureSnapshotRepository)
 	do.Provide(di, NewThreadRepository)
+	do.Provide(di, NewCustomerRepository)
 }
