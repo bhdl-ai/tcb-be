@@ -1,6 +1,8 @@
 package controller
 
 import (
+	"net/http"
+
 	"github.com/labstack/echo/v4"
 	"github.com/samber/do/v2"
 	echoSwagger "github.com/swaggo/echo-swagger"
@@ -19,5 +21,10 @@ func NewSwaggerController(di do.Injector) api.Controller {
 }
 
 func (s *SwaggerController) Register(g *echo.Group) {
+	swaggerRedirect := func(c echo.Context) error {
+		return c.Redirect(http.StatusMovedPermanently, "/api/swagger/index.html")
+	}
 	g.GET("/swagger/*", echoSwagger.WrapHandler)
+	g.GET("/swagger", swaggerRedirect)
+	g.GET("/swagger/", swaggerRedirect)
 }
