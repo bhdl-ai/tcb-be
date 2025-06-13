@@ -73,5 +73,14 @@ var FeatureChartMp = map[string][]ChartType{
 	"utility_payment_consistency": {Histogram, BoxPlot},
 
 	// 2d
-	"monthly_income|monthly_spending": {ScatterPlot},
+	"monthly_income|monthly_spending":           {ScatterPlot},
+	"loan_to_deposit_ratio|credit_score":        {ScatterPlot},
+	"product_count|customer_lifetime_value":     {ScatterPlot},
+	"churn_risk_score|digital_engagement_score": {ScatterPlot},
+	"snapshot_date|avg_monthly_balance":         {LineChart},
+	"snapshot_date|digital_txn_ratio":           {LineChart},
+	"gender|monthly_income":                     {BoxPlot, BarChart},
+	"region|product_count":                      {BarChart},
+	"risk_band|credit_score":                    {BoxPlot},
+	"education_level|churn_risk_score":          {BoxPlot},
 }
