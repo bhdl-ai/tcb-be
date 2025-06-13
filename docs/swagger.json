@@ -975,9 +975,13 @@
         "dto.CreateThread": {
             "type": "object",
             "required": [
+                "category",
                 "name"
             ],
             "properties": {
+                "category": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }
@@ -1245,6 +1249,9 @@
         "dto.Thread": {
             "type": "object",
             "properties": {
+                "category": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "integer"
                 },

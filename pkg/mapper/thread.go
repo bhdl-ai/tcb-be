@@ -17,5 +17,6 @@ func (threadMapper) ToDTO(m *model.Thread) *dto.Thread {
 		ID:       m.ID,
 		ThreadID: m.ThreadID,
 		Name:     m.Name,
+		Category: m.Category,
 	}
 }

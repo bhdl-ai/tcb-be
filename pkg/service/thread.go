@@ -45,6 +45,7 @@ func (s *threadService) Create(ctx context.Context, req dto.CreateThread) (api.I
 	thread := &model.Thread{
 		ThreadID: uuid.NewString(),
 		Name:     req.Name,
+		Category: req.Category,
 	}
 	if err := s.threadRepo.Create(ctx, thread); err != nil {
 		slog.ErrorContext(ctx, "error when call threadRepo.Create", "error", err, "req", req)

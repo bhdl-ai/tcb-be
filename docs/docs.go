@@ -982,9 +982,13 @@ const docTemplate = `{
         "dto.CreateThread": {
             "type": "object",
             "required": [
+                "category",
                 "name"
             ],
             "properties": {
+                "category": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }
@@ -1252,6 +1256,9 @@ const docTemplate = `{
         "dto.Thread": {
             "type": "object",
             "properties": {
+                "category": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "integer"
                 },
