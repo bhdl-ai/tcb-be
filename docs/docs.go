@@ -406,6 +406,49 @@ const docTemplate = `{
                 }
             }
         },
+        "/product": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Product"
+                ],
+                "summary": "List products",
+                "operationId": "list-products",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit",
+                        "name": "limit",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Product"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Product"
+                        }
+                    }
+                }
+            }
+        },
         "/storage/file": {
             "post": {
                 "consumes": [
@@ -805,6 +848,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_Product": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Product"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_Thread": {
             "type": "object",
             "properties": {
@@ -1048,6 +1105,104 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/dto.GetChart"
                     }
+                }
+            }
+        },
+        "dto.Product": {
+            "type": "object",
+            "properties": {
+                "apr": {
+                    "type": "number"
+                },
+                "budgetRemaining": {
+                    "type": "number"
+                },
+                "bundleDepth": {
+                    "type": "number"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "channels": {
+                    "type": "string"
+                },
+                "complianceTag": {
+                    "type": "string"
+                },
+                "costToBank": {
+                    "type": "number"
+                },
+                "created_at": {
+                    "type": "integer"
+                },
+                "created_by": {
+                    "type": "string"
+                },
+                "crossSellScore": {
+                    "type": "number"
+                },
+                "eligibility": {
+                    "type": "string"
+                },
+                "expectedUtility": {
+                    "type": "number"
+                },
+                "geoApplic": {
+                    "type": "string"
+                },
+                "histConvRate": {
+                    "type": "number"
+                },
+                "histProfit": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "launchRecencyDays": {
+                    "type": "number"
+                },
+                "maxRedemptions": {
+                    "type": "number"
+                },
+                "merchantIndustry": {
+                    "type": "string"
+                },
+                "offerDates": {
+                    "type": "string"
+                },
+                "popularityTrend": {
+                    "type": "string"
+                },
+                "productId": {
+                    "type": "string"
+                },
+                "rewardType": {
+                    "type": "string"
+                },
+                "rewardValue": {
+                    "type": "number"
+                },
+                "riskAdjMargin": {
+                    "type": "number"
+                },
+                "targetSegments": {
+                    "type": "string"
+                },
+                "tenorMonths": {
+                    "type": "number"
+                },
+                "tier": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "integer"
+                },
+                "updated_by": {
+                    "type": "string"
+                },
+                "validWindow": {
+                    "type": "string"
                 }
             }
         },

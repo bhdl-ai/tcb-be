@@ -165,6 +165,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_Product:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Product'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_Thread:
     properties:
       data:
@@ -327,6 +336,71 @@ definitions:
         items:
           $ref: '#/definitions/dto.GetChart'
         type: array
+    type: object
+  dto.Product:
+    properties:
+      apr:
+        type: number
+      budgetRemaining:
+        type: number
+      bundleDepth:
+        type: number
+      category:
+        type: string
+      channels:
+        type: string
+      complianceTag:
+        type: string
+      costToBank:
+        type: number
+      created_at:
+        type: integer
+      created_by:
+        type: string
+      crossSellScore:
+        type: number
+      eligibility:
+        type: string
+      expectedUtility:
+        type: number
+      geoApplic:
+        type: string
+      histConvRate:
+        type: number
+      histProfit:
+        type: number
+      id:
+        type: integer
+      launchRecencyDays:
+        type: number
+      maxRedemptions:
+        type: number
+      merchantIndustry:
+        type: string
+      offerDates:
+        type: string
+      popularityTrend:
+        type: string
+      productId:
+        type: string
+      rewardType:
+        type: string
+      rewardValue:
+        type: number
+      riskAdjMargin:
+        type: number
+      targetSegments:
+        type: string
+      tenorMonths:
+        type: number
+      tier:
+        type: string
+      updated_at:
+        type: integer
+      updated_by:
+        type: string
+      validWindow:
+        type: string
     type: object
   dto.Thread:
     properties:
@@ -631,6 +705,34 @@ paths:
       summary: Health Check API
       tags:
       - Health
+  /product:
+    get:
+      consumes:
+      - application/json
+      operationId: list-products
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Product'
+      summary: List products
+      tags:
+      - Product
   /storage/file:
     post:
       consumes:
