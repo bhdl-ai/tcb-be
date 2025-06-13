@@ -478,6 +478,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/schema-extract": {
+            "post": {
+                "description": "Extract schema from database",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Schema Extract"
+                ],
+                "summary": "Extract schema from database",
+                "parameters": [
+                    {
+                        "description": "Extract Schema Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ExtractSchema"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Schema Extract Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-dto_Schema"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-dto_Schema"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-dto_Schema"
+                        }
+                    }
+                }
+            }
+        },
         "/storage/file": {
             "post": {
                 "consumes": [
@@ -930,6 +976,17 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-dto_Schema": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.Schema"
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-dto_Thread": {
             "type": "object",
             "properties": {
@@ -1100,6 +1157,38 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.DBCol": {
+            "type": "object",
+            "properties": {
+                "column_name": {
+                    "type": "string"
+                },
+                "data_type": {
+                    "type": "string"
+                },
+                "table_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ExtractSchema": {
+            "type": "object",
+            "required": [
+                "database_name",
+                "dsn"
+            ],
+            "properties": {
+                "database_name": {
+                    "type": "string"
+                },
+                "dsn": {
+                    "type": "string"
+                },
+                "schema": {
+                    "type": "string"
+                }
+            }
+        },
         "dto.File": {
             "type": "object",
             "properties": {
@@ -1249,6 +1338,40 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "validWindow": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.Schema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "table_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "tables": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/definitions/dto.SchemaTable"
+                    }
+                }
+            }
+        },
+        "dto.SchemaTable": {
+            "type": "object",
+            "properties": {
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.DBCol"
+                    }
+                },
+                "name": {
                     "type": "string"
                 }
             }
