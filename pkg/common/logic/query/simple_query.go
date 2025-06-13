@@ -2,7 +2,10 @@ package query
 
 import (
 	"fmt"
+
 	"gorm.io/gorm"
+
+	"tcb-be/pkg/common/utility/tlf"
 )
 
 type Applier interface {
@@ -23,7 +26,7 @@ func (s SimpleQuery) ApplyQuery(db *gorm.DB) *gorm.DB {
 }
 
 func (s SimpleQuery) Equal(key string, value any) SimpleQuery {
-	if value == nil {
+	if tlf.IsZero(value) {
 		return s
 	}
 	s[fmt.Sprintf("%v = ?", key)] = []any{value}
@@ -31,7 +34,7 @@ func (s SimpleQuery) Equal(key string, value any) SimpleQuery {
 }
 
 func (s SimpleQuery) Diff(key string, value any) SimpleQuery {
-	if value == nil {
+	if tlf.IsZero(value) {
 		return s
 	}
 	s[fmt.Sprintf("%v <> ?", key)] = []any{value}

@@ -199,6 +199,13 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-dto_Schema:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Schema'
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-dto_Thread:
     properties:
       data:
@@ -313,6 +320,27 @@ definitions:
       weather:
         type: string
     type: object
+  dto.DBCol:
+    properties:
+      column_name:
+        type: string
+      data_type:
+        type: string
+      table_name:
+        type: string
+    type: object
+  dto.ExtractSchema:
+    properties:
+      database_name:
+        type: string
+      dsn:
+        type: string
+      schema:
+        type: string
+    required:
+    - database_name
+    - dsn
+    type: object
   dto.File:
     properties:
       created_at:
@@ -412,6 +440,28 @@ definitions:
       updated_by:
         type: string
       validWindow:
+        type: string
+    type: object
+  dto.Schema:
+    properties:
+      name:
+        type: string
+      table_names:
+        items:
+          type: string
+        type: array
+      tables:
+        additionalProperties:
+          $ref: '#/definitions/dto.SchemaTable'
+        type: object
+    type: object
+  dto.SchemaTable:
+    properties:
+      columns:
+        items:
+          $ref: '#/definitions/dto.DBCol'
+        type: array
+      name:
         type: string
     type: object
   dto.Thread:
@@ -766,6 +816,36 @@ paths:
       summary: List product categories
       tags:
       - Product
+  /schema-extract:
+    post:
+      consumes:
+      - application/json
+      description: Extract schema from database
+      parameters:
+      - description: Extract Schema Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ExtractSchema'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Schema Extract Response
+          schema:
+            $ref: '#/definitions/api.Response-dto_Schema'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-dto_Schema'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-dto_Schema'
+      summary: Extract schema from database
+      tags:
+      - Schema Extract
   /storage/file:
     post:
       consumes:
