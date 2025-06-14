@@ -97,6 +97,7 @@ type Col struct {
 	DataType   string `json:"data_type"`
 }
 type ETL struct {
+	Message  string `json:"message"`
 	Catalog  string `json:"catalog"`
 	DSN      string `json:"dsn"`
 	Schema   string `json:"schema"`

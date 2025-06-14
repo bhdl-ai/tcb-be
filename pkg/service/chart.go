@@ -31,7 +31,7 @@ type chartService struct {
 func NewChartService(di do.Injector) (ChartService, error) {
 	return &chartService{
 		ufsRepo: do.MustInvoke[repository.UserFeatureSnapshotRepository](di),
-		cache:   memcache.New[[]*model.UserFeatureSnapshot](time.Minute * 15),
+		cache:   memcache.New[[]*model.UserFeatureSnapshot](time.Hour),
 	}, nil
 }
 
@@ -41,6 +41,11 @@ func (s *chartService) List(ctx context.Context) (api.IResponse, error) {
 		return nil, err
 	}
 	return api.Success(res), nil
+}
+
+func (s *chartService) prepareData(ctx context.Context) error {
+
+	return nil
 }
 
 func (s *chartService) GetChart(ctx context.Context, req dto.GetCharts) (api.IResponse, error) {
