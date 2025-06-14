@@ -11,7 +11,7 @@ func ProductToDTO(m *model.Product) *dto.Product {
 	}
 	return &dto.Product{
 		Name:              m.Name,
-		ProductId:         m.ProductId,
+		ProductId:         m.ProductID,
 		Category:          m.Category,
 		Tier:              m.Tier,
 		Apr:               m.Apr,

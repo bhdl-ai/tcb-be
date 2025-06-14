@@ -1072,6 +1072,47 @@ paths:
       summary: List Customers
       tags:
       - Customer
+  /customer/{user_id}/recommend:
+    get:
+      consumes:
+      - application/json
+      description: Recommend products for a customer based on their profile
+      operationId: recommend-products
+      parameters:
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Number of items per page (default 10)
+        in: query
+        name: pageSize
+        type: integer
+      - description: Customer ID to filter by
+        in: path
+        name: user_id
+        type: string
+      - description: Likelihood threshold for recommendations
+        in: query
+        name: likelihood
+        type: number
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: Recommend Products
+      tags:
+      - Customer
   /health:
     get:
       consumes:

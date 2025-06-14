@@ -3,7 +3,7 @@ package model
 import "tcb-be/pkg/common/gtype"
 
 type Product struct {
-	ProductId         string               `gorm:"type:TEXT;primaryKey"`
+	ProductID         string               `gorm:"type:TEXT;primaryKey"`
 	Name              string               `gorm:"type:TEXT"`
 	Category          string               `gorm:"type:TEXT"`
 	Tier              string               `gorm:"type:TEXT"`
