@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"log/slog"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/samber/do/v2"
@@ -14,6 +16,7 @@ import (
 	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/dto"
 	"tcb-be/pkg/enum"
+	"tcb-be/pkg/mapper"
 	"tcb-be/pkg/repository"
 )
 
@@ -22,6 +25,7 @@ type ChartService interface {
 }
 
 type chartService struct {
+	wg           sync.WaitGroup
 	customerRepo repository.CustomerRepository
 	productRepo  repository.ProductRepository
 	cache        memcache.Cache[[]map[string]any]
@@ -29,20 +33,38 @@ type chartService struct {
 }
 
 func NewChartService(di do.Injector) (ChartService, error) {
-	return &chartService{
+	s := &chartService{
 		customerRepo: do.MustInvoke[repository.CustomerRepository](di),
 		productRepo:  do.MustInvoke[repository.ProductRepository](di),
 		cache:        memcache.New[[]map[string]any](time.Hour),
 		mpFeature:    make(map[string]string),
-	}, nil
+	}
+	go func() {
+		t := time.NewTicker(time.Hour)
+		defer t.Stop()
+		if err := s.prepareData(context.Background()); err != nil {
+			slog.ErrorContext(context.Background(), "failed to prepare chart data", "error", err)
+		}
+		for {
+			select {
+			case <-t.C:
+				if err := s.prepareData(context.Background()); err != nil {
+					slog.ErrorContext(context.Background(), "failed to prepare chart data", "error", err)
+				}
+			}
+		}
+	}()
+	return s, nil
 }
 
 func (s *chartService) prepareData(ctx context.Context) error {
+	s.wg.Add(1)
+	defer s.wg.Done()
 	customers, err := s.customerRepo.FindAll(ctx, query.Simple())
 	if err != nil {
 		return err
 	}
-	customerMaps := tlf.Map(customers, utility.StructToMap)
+	customerMaps := tlf.Map(tlf.Map(customers, mapper.Customer.ToDTO), utility.StructToMap)
 	if len(customerMaps) != 0 {
 		for k, _ := range customerMaps[0] {
 			s.mpFeature[k] = "customer"
@@ -53,7 +75,7 @@ func (s *chartService) prepareData(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	productMaps := tlf.Map(products, utility.StructToMap)
+	productMaps := tlf.Map(tlf.Map(products, mapper.ProductToDTO), utility.StructToMap)
 	if len(productMaps) != 0 {
 		for k, _ := range productMaps[0] {
 			s.mpFeature[k] = "product"
@@ -64,6 +86,7 @@ func (s *chartService) prepareData(ctx context.Context) error {
 }
 
 func (s *chartService) GetChart(ctx context.Context, req dto.GetCharts) (api.IResponse, error) {
+	s.wg.Wait()
 	customers, _ := s.cache.Get("customer")
 	products, _ := s.cache.Get("product")
 	data := map[string][]map[string]any{
