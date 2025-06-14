@@ -33,5 +33,5 @@ func (c *categoryService) List(ctx context.Context, req dto.ListCategory) (api.I
 		slog.ErrorContext(ctx, "error when call categoryRepo.FindMany", "error", err, "req", req)
 		return nil, err
 	}
-	return api.Success(tlf.Map(categories, mapper.Category.ToDTO)).WithMessage("ok"), nil
+	return api.Success(tlf.Map(categories, mapper.Category.ToDTO)).WithMessage("ok").WithPagination(p), nil
 }
