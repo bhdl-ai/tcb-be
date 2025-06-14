@@ -409,6 +409,294 @@
                         "description": "Customer ID to filter by",
                         "name": "customer_id",
                         "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "AgeFrom to filter by",
+                        "name": "age_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "AgeTo to filter by",
+                        "name": "age_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Occupation to filter by",
+                        "name": "occupation",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "IncomeTier to filter by",
+                        "name": "income_tier",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "MaritalStatus to filter by",
+                        "name": "marital_status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "HouseholdSize to filter by",
+                        "name": "household_size",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "PreferredLanguage to filter by",
+                        "name": "preferred_language",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "TenureYearsFrom to filter by",
+                        "name": "tenure_years_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "TenureYearsTo to filter by",
+                        "name": "tenure_years_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "AvgBalanceFrom to filter by",
+                        "name": "avg_balance_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "AvgBalanceTo to filter by",
+                        "name": "avg_balance_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "MortgageOutstandingFrom to filter by",
+                        "name": "mortgage_outstanding_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "MortgageOutstandingTo to filter by",
+                        "name": "mortgage_outstanding_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "InvestmentsAumFrom to filter by",
+                        "name": "investments_aum_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "InvestmentsAumTo to filter by",
+                        "name": "investments_aum_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "MonthlySalaryFrom to filter by",
+                        "name": "monthly_salary_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "MonthlySalaryTo to filter by",
+                        "name": "monthly_salary_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "TopMcc to filter by",
+                        "name": "top_mcc",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "EcomPosRatioFrom to filter by",
+                        "name": "ecom_pos_ratio_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "EcomPosRatioTo to filter by",
+                        "name": "ecom_pos_ratio_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OverseasShareFrom to filter by",
+                        "name": "overseas_share_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OverseasShareTo to filter by",
+                        "name": "overseas_share_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "AvgBillPayAmtFrom to filter by",
+                        "name": "avg_bill_pay_amt_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "AvgBillPayAmtTo to filter by",
+                        "name": "avg_bill_pay_amt_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "CashWdFreqFrom to filter by",
+                        "name": "cash_wd_freq_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "CashWdFreqTo to filter by",
+                        "name": "cash_wd_freq_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "MobileLoginFreqFrom to filter by",
+                        "name": "mobile_login_freq_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "MobileLoginFreqTo to filter by",
+                        "name": "mobile_login_freq_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "DaysSincePushFrom to filter by",
+                        "name": "days_since_push_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "DaysSincePushTo to filter by",
+                        "name": "days_since_push_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "PreferredChannel to filter by",
+                        "name": "preferred_channel",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OfferCtrFrom to filter by",
+                        "name": "offer_ctr_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OfferCtrTo to filter by",
+                        "name": "offer_ctr_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "OfferAcceptsFrom to filter by",
+                        "name": "offer_accepts_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "OfferAcceptsTo to filter by",
+                        "name": "offer_accepts_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OfferFatigueFrom to filter by",
+                        "name": "offer_fatigue_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "OfferFatigueTo to filter by",
+                        "name": "offer_fatigue_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "DeclinedOfferCat to filter by",
+                        "name": "declined_offer_cat",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "DayTime to filter by",
+                        "name": "day_time",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "SeasonFlag to filter by",
+                        "name": "season_flag",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "GeoRegion to filter by",
+                        "name": "geo_region",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Weather to filter by",
+                        "name": "weather",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "RtSpendingTrigger to filter by",
+                        "name": "rt_spending_trigger",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "ClvScoreFrom to filter by",
+                        "name": "clv_score_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "ClvScoreTo to filter by",
+                        "name": "clv_score_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "ChurnRiskFrom to filter by",
+                        "name": "churn_risk_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "ChurnRiskTo to filter by",
+                        "name": "churn_risk_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "PropensityScores to filter by",
+                        "name": "propensity_scores",
+                        "in": "query"
                     }
                 ],
                 "responses": {
