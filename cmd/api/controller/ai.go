@@ -23,7 +23,7 @@ func (a *aiController) Register(g *echo.Group) {
 	g = g.Group("/ai")
 	g.POST("/feature-select", a.FeatureSelect)
 	g.POST("/train-model-agent", a.TrainModelAgent)
-	g.GET("/history", a.History)
+	g.POST("/explain", a.Explain)
 	g.POST("/feedback", a.FeedBack)
 	g.POST("/inference", a.Inference)
 	g.GET("/info", a.Info)
@@ -37,7 +37,7 @@ func (a *aiController) Register(g *echo.Group) {
 //	@Tags			AI
 //	@Accept			json
 //	@Produce		text/event-stream
-//	@Param			request	body		ai.FeatureSelection		true	"Feature Selection Request"
+//	@Param			request	body		dto.FeatureSelect		true	"Feature Selection Request"
 //	@Success		200		{object}	api.Response[string]	"Success Response"
 //	@Failure		400		{object}	api.Response[string]	"Bad Request"
 //	@Failure		500		{object}	api.Response[string]	"Internal Server Error"
@@ -54,7 +54,7 @@ func (a *aiController) FeatureSelect(c echo.Context) error {
 //	@Tags			AI
 //	@Accept			json
 //	@Produce		text/event-stream
-//	@Param			request	body		ai.TrainModelAgent		true	"Train Model Agent Request"
+//	@Param			request	body		dto.TrainModelAgent		true	"Train Model Agent Request"
 //	@Success		200		{object}	api.Response[string]	"Success Response"
 //	@Failure		400		{object}	api.Response[string]	"Bad Request"
 //	@Failure		500		{object}	api.Response[string]	"Internal Server Error"
@@ -63,22 +63,21 @@ func (a *aiController) TrainModelAgent(c echo.Context) error {
 	return api.ExecuteEcho(c, a.aiService.TrainModelAgent)
 }
 
-// History godoc
+// Explain godoc
 //
-//	@Summary		Get AI History
-//	@Description	Retrieve AI interaction history
-//	@ID				ai-history
+//	@Summary		Explain AI Model
+//	@Description	Explain the AI model's behavior
+//	@ID				ai-explain
 //	@Tags			AI
 //	@Accept			json
-//	@Produce		json
-//	@Param			thread_id	query		string						false	"Thread ID to filter history"
-//	@Param			agent_id	query		string						false	"Agent ID to filter history"
-//	@Success		200			{object}	api.Response[[]ai.History]	"Success Response"
-//	@Failure		400			{object}	api.Response[string]		"Bad Request"
-//	@Failure		500			{object}	api.Response[string]		"Internal Server Error"
-//	@Router			/ai/history [get]
-func (a *aiController) History(c echo.Context) error {
-	return api.Execute(c, a.aiService.History)
+//	@Produce		text/event-stream
+//	@Param			request	body		dto.ExplainModel		true	"Explain Model Request"
+//	@Success		200		{object}	api.Response[string]	"Success Response"
+//	@Failure		400		{object}	api.Response[string]	"Bad Request"
+//	@Failure		500		{object}	api.Response[string]	"Internal Server Error"
+//	@Router			/ai/explain [post]
+func (a *aiController) Explain(c echo.Context) error {
+	return api.ExecuteEcho(c, a.aiService.Explain)
 }
 
 // FeedBack godoc

@@ -34,13 +34,13 @@ type History struct {
 }
 
 type FeatureSelection struct {
-	Message       string         `json:"message"`
-	Model         string         `json:"model"`
-	ThreadID      string         `json:"thread_id"`
-	UserID        string         `json:"user_id"`
-	AgentConfig   map[string]any `json:"agent_config"`
-	ProductConfig map[string]any `json:"product_config"`
-	StreamTokens  bool           `json:"stream_tokens"`
+	Message        string         `json:"message"`
+	Model          string         `json:"model"`
+	ThreadID       string         `json:"thread_id"`
+	UserID         string         `json:"user_id"`
+	AgentConfig    map[string]any `json:"agent_config"`
+	CategoryConfig map[string]any `json:"category_config"`
+	StreamTokens   bool           `json:"stream_tokens"`
 }
 
 type FeatureSelectionResponse any
@@ -51,12 +51,9 @@ type TrainModelAgent struct {
 	ThreadID            string         `json:"thread_id"`
 	UserID              string         `json:"user_id"`
 	AgentConfig         map[string]any `json:"agent_config"`
-	ProductConfig       map[string]any `json:"product_config"`
+	CategoryConfig      map[string]any `json:"category_config"`
 	StreamTokens        bool           `json:"stream_tokens"`
 	ModelTrainingConfig map[string]any `json:"model_training_config"`
-	MaxDepth            int            `json:"max_depth"`
-	MinSamplesLeaf      int            `json:"min_samples_leaf"`
-	MinSamplesSplit     int            `json:"min_samples_split"`
 }
 
 type FeedBack struct {
@@ -81,4 +78,15 @@ type InfoResponse struct {
 	Models       []string    `json:"models"`
 	DefaultAgent string      `json:"default_agent"`
 	DefaultModel string      `json:"default_model"`
+}
+
+type ExplainModel struct {
+	Message            string         `json:"message"`
+	Model              string         `json:"model"`
+	ThreadID           string         `json:"thread_id"`
+	UserID             string         `json:"user_id"`
+	AgentConfig        map[string]any `json:"agent_config"`
+	CategoryConfig     map[string]any `json:"category_config"`
+	StreamTokens       bool           `json:"stream_tokens"`
+	ModelExplainConfig map[string]any `json:"model_explain_config"`
 }

@@ -19,6 +19,7 @@ type Adapter interface {
 	FeatureSelect(ctx context.Context, data FeatureSelection) (chan SSE, chan struct{}, error)
 	History(ctx context.Context, req ListHistory) (*HistoryResponse, error)
 	TrainModelAgent(ctx context.Context, data TrainModelAgent) (chan SSE, chan struct{}, error)
+	Explain(ctx context.Context, data ExplainModel) (chan SSE, chan struct{}, error)
 	FeedBack(ctx context.Context, data FeedBack) (any, error)
 	Inference(ctx context.Context, data Inference) (any, error)
 	Info(ctx context.Context) (*InfoResponse, error)
@@ -31,6 +32,7 @@ const (
 	feedBackEndpoint           = "/feedback"
 	inferenceEndpoint          = "/inference"
 	infoEndpoint               = "/info"
+	explainEndpoint            = "/explain_model_agent/stream"
 )
 
 type aiAdapter struct {
@@ -155,4 +157,9 @@ func (a *aiAdapter) Inference(ctx context.Context, data Inference) (any, error) 
 func (a *aiAdapter) Info(ctx context.Context) (*InfoResponse, error) {
 	url := a.conf.BaseURL + infoEndpoint
 	return sendRequest[InfoResponse](ctx, a.client, http.MethodGet, url, nil)
+}
+
+func (a *aiAdapter) Explain(ctx context.Context, data ExplainModel) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + explainEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
 }

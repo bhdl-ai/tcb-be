@@ -7,25 +7,6 @@ definitions:
       key:
         type: string
     type: object
-  ai.FeatureSelection:
-    properties:
-      agent_config:
-        additionalProperties: {}
-        type: object
-      message:
-        type: string
-      model:
-        type: string
-      product_config:
-        additionalProperties: {}
-        type: object
-      stream_tokens:
-        type: boolean
-      thread_id:
-        type: string
-      user_id:
-        type: string
-    type: object
   ai.FeedBack:
     properties:
       key:
@@ -37,21 +18,6 @@ definitions:
         type: string
       score:
         type: number
-    type: object
-  ai.History:
-    properties:
-      content:
-        type: string
-      custom_data: {}
-      response_metadata: {}
-      run_id: {}
-      tool_call_id:
-        type: string
-      tool_calls:
-        items: {}
-        type: array
-      type:
-        type: string
     type: object
   ai.Inference:
     properties:
@@ -76,34 +42,6 @@ definitions:
         items:
           type: string
         type: array
-    type: object
-  ai.TrainModelAgent:
-    properties:
-      agent_config:
-        additionalProperties: {}
-        type: object
-      max_depth:
-        type: integer
-      message:
-        type: string
-      min_samples_leaf:
-        type: integer
-      min_samples_split:
-        type: integer
-      model:
-        type: string
-      model_training_config:
-        additionalProperties: {}
-        type: object
-      product_config:
-        additionalProperties: {}
-        type: object
-      stream_tokens:
-        type: boolean
-      thread_id:
-        type: string
-      user_id:
-        type: string
     type: object
   api.Metadata:
     properties:
@@ -135,15 +73,6 @@ definitions:
   api.Response-any:
     properties:
       data: {}
-      metadata:
-        $ref: '#/definitions/api.Metadata'
-    type: object
-  api.Response-array_ai_History:
-    properties:
-      data:
-        items:
-          $ref: '#/definitions/ai.History'
-        type: array
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
@@ -348,6 +277,17 @@ definitions:
       table_name:
         type: string
     type: object
+  dto.ExplainModel:
+    properties:
+      category_id:
+        type: string
+      message:
+        type: string
+      product_id:
+        type: string
+      thread_id:
+        type: string
+    type: object
   dto.ExtractSchema:
     properties:
       catalog:
@@ -389,6 +329,15 @@ definitions:
     - dsn
     - table
     - type
+    type: object
+  dto.FeatureSelect:
+    properties:
+      category_id:
+        type: string
+      message:
+        type: string
+      thread_id:
+        type: string
     type: object
   dto.File:
     properties:
@@ -536,6 +485,19 @@ definitions:
       thread_id:
         type: string
     type: object
+  dto.TrainModelAgent:
+    properties:
+      category_id:
+        type: string
+      feature_list:
+        items:
+          type: string
+        type: array
+      message:
+        type: string
+      thread_id:
+        type: string
+    type: object
   enum.ChartType:
     enum:
     - line-chart
@@ -572,6 +534,37 @@ info:
   title: TCB Backend API
   version: "1.0"
 paths:
+  /ai/explain:
+    post:
+      consumes:
+      - application/json
+      description: Explain the AI model's behavior
+      operationId: ai-explain
+      parameters:
+      - description: Explain Model Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ExplainModel'
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: Explain AI Model
+      tags:
+      - AI
   /ai/feature-select:
     post:
       consumes:
@@ -584,7 +577,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/ai.FeatureSelection'
+          $ref: '#/definitions/dto.FeatureSelect'
       produces:
       - text/event-stream
       responses:
@@ -632,39 +625,6 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-string'
       summary: AI Feedback
-      tags:
-      - AI
-  /ai/history:
-    get:
-      consumes:
-      - application/json
-      description: Retrieve AI interaction history
-      operationId: ai-history
-      parameters:
-      - description: Thread ID to filter history
-        in: query
-        name: thread_id
-        type: string
-      - description: Agent ID to filter history
-        in: query
-        name: agent_id
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: Success Response
-          schema:
-            $ref: '#/definitions/api.Response-array_ai_History'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/api.Response-string'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/api.Response-string'
-      summary: Get AI History
       tags:
       - AI
   /ai/inference:
@@ -734,7 +694,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/ai.TrainModelAgent'
+          $ref: '#/definitions/dto.TrainModelAgent'
       produces:
       - text/event-stream
       responses:

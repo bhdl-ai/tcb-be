@@ -15,6 +15,53 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/ai/explain": {
+            "post": {
+                "description": "Explain the AI model's behavior",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Explain AI Model",
+                "operationId": "ai-explain",
+                "parameters": [
+                    {
+                        "description": "Explain Model Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ExplainModel"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/ai/feature-select": {
             "post": {
                 "description": "Perform feature selection using AI",
@@ -36,7 +83,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/ai.FeatureSelection"
+                            "$ref": "#/definitions/dto.FeatureSelect"
                         }
                     }
                 ],
@@ -92,56 +139,6 @@ const docTemplate = `{
                         "description": "Success Response",
                         "schema": {
                             "$ref": "#/definitions/api.Response-any"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/api.Response-string"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/api.Response-string"
-                        }
-                    }
-                }
-            }
-        },
-        "/ai/history": {
-            "get": {
-                "description": "Retrieve AI interaction history",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "AI"
-                ],
-                "summary": "Get AI History",
-                "operationId": "ai-history",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Thread ID to filter history",
-                        "name": "thread_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Agent ID to filter history",
-                        "name": "agent_id",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success Response",
-                        "schema": {
-                            "$ref": "#/definitions/api.Response-array_ai_History"
                         }
                     },
                     "400": {
@@ -263,7 +260,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/ai.TrainModelAgent"
+                            "$ref": "#/definitions/dto.TrainModelAgent"
                         }
                     }
                 ],
@@ -1098,34 +1095,6 @@ const docTemplate = `{
                 }
             }
         },
-        "ai.FeatureSelection": {
-            "type": "object",
-            "properties": {
-                "agent_config": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "message": {
-                    "type": "string"
-                },
-                "model": {
-                    "type": "string"
-                },
-                "product_config": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "stream_tokens": {
-                    "type": "boolean"
-                },
-                "thread_id": {
-                    "type": "string"
-                },
-                "user_id": {
-                    "type": "string"
-                }
-            }
-        },
         "ai.FeedBack": {
             "type": "object",
             "properties": {
@@ -1141,27 +1110,6 @@ const docTemplate = `{
                 },
                 "score": {
                     "type": "number"
-                }
-            }
-        },
-        "ai.History": {
-            "type": "object",
-            "properties": {
-                "content": {
-                    "type": "string"
-                },
-                "custom_data": {},
-                "response_metadata": {},
-                "run_id": {},
-                "tool_call_id": {
-                    "type": "string"
-                },
-                "tool_calls": {
-                    "type": "array",
-                    "items": {}
-                },
-                "type": {
-                    "type": "string"
                 }
             }
         },
@@ -1199,47 +1147,6 @@ const docTemplate = `{
                     "items": {
                         "type": "string"
                     }
-                }
-            }
-        },
-        "ai.TrainModelAgent": {
-            "type": "object",
-            "properties": {
-                "agent_config": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "max_depth": {
-                    "type": "integer"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "min_samples_leaf": {
-                    "type": "integer"
-                },
-                "min_samples_split": {
-                    "type": "integer"
-                },
-                "model": {
-                    "type": "string"
-                },
-                "model_training_config": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "product_config": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "stream_tokens": {
-                    "type": "boolean"
-                },
-                "thread_id": {
-                    "type": "string"
-                },
-                "user_id": {
-                    "type": "string"
                 }
             }
         },
@@ -1288,20 +1195,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {},
-                "metadata": {
-                    "$ref": "#/definitions/api.Metadata"
-                }
-            }
-        },
-        "api.Response-array_ai_History": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/ai.History"
-                    }
-                },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
                 }
@@ -1612,6 +1505,23 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.ExplainModel": {
+            "type": "object",
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "product_id": {
+                    "type": "string"
+                },
+                "thread_id": {
+                    "type": "string"
+                }
+            }
+        },
         "dto.ExtractSchema": {
             "type": "object",
             "required": [
@@ -1670,6 +1580,20 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.FeatureSelect": {
+            "type": "object",
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "thread_id": {
                     "type": "string"
                 }
             }
@@ -1889,6 +1813,26 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "name": {
+                    "type": "string"
+                },
+                "thread_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.TrainModelAgent": {
+            "type": "object",
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "feature_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "message": {
                     "type": "string"
                 },
                 "thread_id": {

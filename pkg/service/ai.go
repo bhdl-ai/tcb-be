@@ -19,9 +19,9 @@ import (
 )
 
 type AIService interface {
-	FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.IResponse, error)
-	History(ctx context.Context, req ai.ListHistory) (api.IResponse, error)
-	TrainModelAgent(c echo.Context, req ai.TrainModelAgent) (api.IResponse, error)
+	FeatureSelect(c echo.Context, req dto.FeatureSelect) (api.IResponse, error)
+	TrainModelAgent(c echo.Context, req dto.TrainModelAgent) (api.IResponse, error)
+	Explain(c echo.Context, req dto.ExplainModel) (api.IResponse, error)
 	FeedBack(ctx context.Context, req ai.FeedBack) (api.IResponse, error)
 	Inference(ctx context.Context, req ai.Inference) (api.IResponse, error)
 	Info(ctx context.Context) (api.IResponse, error)
@@ -75,10 +75,12 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}, handle
 			}
 			if handler != nil {
 				if err := handler(data); err != nil {
+					slog.Error("error when handle SSE data", "error", err, "data", data)
 					return nil, err
 				}
 			}
 			if err := data.Write(w); err != nil {
+				slog.Error("error when write SSE data", "error", err, "data", data)
 				return nil, err
 			}
 			w.Flush()
@@ -119,11 +121,11 @@ func (a *aiService) historyHandler(ctx context.Context, threadID string) func(da
 	}
 }
 
-func (a *aiService) FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.IResponse, error) {
+func (a *aiService) FeatureSelect(c echo.Context, req dto.FeatureSelect) (api.IResponse, error) {
 	ctx := c.Request().Context()
 	w := c.Response()
 
-	sseChan, closeChan, err := a.aiAdapter.FeatureSelect(ctx, req)
+	sseChan, closeChan, err := a.aiAdapter.FeatureSelect(ctx, req.ToAIRequest())
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call aiAdapter.FeatureSelect", "error", err)
 		return nil, err
@@ -141,11 +143,23 @@ func (a *aiService) FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.
 	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
 }
 
-func (a *aiService) TrainModelAgent(c echo.Context, req ai.TrainModelAgent) (api.IResponse, error) {
+func (a *aiService) Explain(c echo.Context, req dto.ExplainModel) (api.IResponse, error) {
 	ctx := c.Request().Context()
 	w := c.Response()
 
-	sseChan, closeChan, err := a.aiAdapter.TrainModelAgent(ctx, req)
+	sseChan, closeChan, err := a.aiAdapter.Explain(ctx, req.ToAIRequest())
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call aiAdapter.Explain", "error", err)
+		return nil, err
+	}
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
+}
+
+func (a *aiService) TrainModelAgent(c echo.Context, req dto.TrainModelAgent) (api.IResponse, error) {
+	ctx := c.Request().Context()
+	w := c.Response()
+
+	sseChan, closeChan, err := a.aiAdapter.TrainModelAgent(ctx, req.ToAIRequest())
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call aiAdapter.TrainModelAgent", "error", err)
 		return nil, err
