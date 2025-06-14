@@ -36,7 +36,6 @@ func NewThreadService(di do.Injector) (ThreadService, error) {
 func (s *threadService) History(ctx context.Context, req dto.ListHistory) (api.IResponse, error) {
 	q := req.Query()
 	p := &req.Page
-	p.Order = "-id"
 	histories, err := s.historyRepo.FindMany(ctx, q, p)
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call historyRepo.FindMany", "error", err, "req", req)
