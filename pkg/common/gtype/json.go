@@ -3,6 +3,7 @@ package gtype
 import (
 	"database/sql/driver"
 	"encoding/json"
+	"strings"
 
 	"tcb-be/pkg/common/errors"
 )
@@ -16,6 +17,14 @@ func Wrap[T any](data T) JSON[T] {
 }
 
 func (a *JSON[T]) Scan(value any) error {
+	str, ok := value.(string)
+	if ok {
+		// walkaround for python list
+		if strings.HasPrefix(str, "['") {
+			str = strings.ReplaceAll(str, "'", "\"")
+		}
+		value = []byte(str)
+	}
 	bytes, ok := value.([]byte)
 	if !ok {
 		return errors.New("cannot convert value to []byte")

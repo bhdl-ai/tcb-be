@@ -435,7 +435,9 @@ definitions:
       category:
         type: string
       channels:
-        type: string
+        items:
+          type: string
+        type: array
       compliance_tag:
         type: string
       cost_to_bank:
@@ -473,7 +475,9 @@ definitions:
       risk_adj_margin:
         type: number
       target_segments:
-        type: string
+        items:
+          type: string
+        type: array
       tenor_months:
         type: number
       tier:

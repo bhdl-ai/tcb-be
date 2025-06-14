@@ -1787,7 +1787,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "channels": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "compliance_tag": {
                     "type": "string"
@@ -1844,7 +1847,10 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "target_segments": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "tenor_months": {
                     "type": "number"
