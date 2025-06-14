@@ -281,12 +281,19 @@ definitions:
     properties:
       category_id:
         type: string
+      customer_id:
+        type: string
       message:
         type: string
       product_id:
         type: string
       thread_id:
         type: string
+    required:
+    - category_id
+    - customer_id
+    - product_id
+    - thread_id
     type: object
   dto.ExtractSchema:
     properties:
@@ -338,6 +345,9 @@ definitions:
         type: string
       thread_id:
         type: string
+    required:
+    - category_id
+    - thread_id
     type: object
   dto.File:
     properties:
@@ -497,6 +507,10 @@ definitions:
         type: string
       thread_id:
         type: string
+    required:
+    - category_id
+    - feature_list
+    - thread_id
     type: object
   enum.ChartType:
     enum:

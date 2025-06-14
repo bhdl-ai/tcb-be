@@ -7,9 +7,10 @@ import (
 
 type ExplainModel struct {
 	Message    string `json:"message"`
-	ThreadID   string `json:"thread_id"`
-	CategoryID string `json:"category_id"`
-	ProductID  string `json:"product_id"`
+	ThreadID   string `json:"thread_id" validate:"required"`
+	CategoryID string `json:"category_id" validate:"required"`
+	ProductID  string `json:"product_id" validate:"required"`
+	CustomerID string `json:"customer_id" validate:"required"`
 }
 
 func (e ExplainModel) ToAIRequest() ai.ExplainModel {
@@ -27,6 +28,7 @@ func (e ExplainModel) ToAIRequest() ai.ExplainModel {
 		StreamTokens: true,
 		ModelExplainConfig: map[string]any{
 			"product_id": e.ProductID,
+			"user_id":    e.CustomerID,
 		},
 	}
 }
@@ -45,9 +47,9 @@ func (e ExplainModel) ToAIRequest() ai.ExplainModel {
 //	 "stream_tokens": true
 //	}
 type FeatureSelect struct {
-	ThreadID   string `json:"thread_id"`
+	ThreadID   string `json:"thread_id" validate:"required"`
 	Message    string `json:"message"`
-	CategoryID string `json:"category_id"`
+	CategoryID string `json:"category_id" validate:"required"`
 }
 
 func (f FeatureSelect) ToAIRequest() ai.FeatureSelection {
@@ -66,56 +68,11 @@ func (f FeatureSelect) ToAIRequest() ai.FeatureSelection {
 	}
 }
 
-//	{
-//	 "message": "",
-//	 "model": "gpt-4o-mini",
-//	 "thread_id": "f883ad6b-71f6-4ff1-ae62-b0a43259dd88",
-//	 "user_id": "845e4931-500e-4350-b22f-82d4a67cbce5",
-//	 "agent_config": {
-//	   "spicy_level": 0.8
-//	 },
-//	 "category_config": {
-//	   "category_id": "CreditCard"
-//	 },
-//	 "stream_tokens": true,
-//	 "model_training_config": {
-//	   "feature_list": [
-//	     "user_id",
-//	     "age",
-//	     "occupation",
-//	     "income_tier",
-//	     "marital_status",
-//	     "household_size",
-//	     "preferred_language",
-//	     "products",
-//	     "tenure_years",
-//	     "avg_balance",
-//	     "cc_limit_util",
-//	     "mortgage_outstanding",
-//	     "investments_aum",
-//	     "monthly_salary",
-//	     "top_mcc",
-//	     "ecom_pos_ratio",
-//	     "overseas_share",
-//	     "avg_bill_pay_amt",
-//	     "cash_wd_freq",
-//	     "mobile_login_freq",
-//	     "days_since_push",
-//	     "preferred_channel",
-//	     "offer_ctr",
-//	     "offer_accepts",
-//	     "offer_fatigue"
-//	   ],
-//	   "max_depth": 5,
-//	   "min_samples_leaf": 1,
-//	   "min_samples_split": 2
-//	 }
-//	}
 type TrainModelAgent struct {
 	Message     string   `json:"message"`
-	ThreadID    string   `json:"thread_id"`
-	CategoryID  string   `json:"category_id"`
-	FeatureList []string `json:"feature_list"`
+	ThreadID    string   `json:"thread_id" validate:"required"`
+	CategoryID  string   `json:"category_id" validate:"required"`
+	FeatureList []string `json:"feature_list" validate:"required"`
 }
 
 func (t TrainModelAgent) ToAIRequest() ai.TrainModelAgent {

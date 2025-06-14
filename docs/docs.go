@@ -1507,8 +1507,17 @@ const docTemplate = `{
         },
         "dto.ExplainModel": {
             "type": "object",
+            "required": [
+                "category_id",
+                "customer_id",
+                "product_id",
+                "thread_id"
+            ],
             "properties": {
                 "category_id": {
+                    "type": "string"
+                },
+                "customer_id": {
                     "type": "string"
                 },
                 "message": {
@@ -1586,6 +1595,10 @@ const docTemplate = `{
         },
         "dto.FeatureSelect": {
             "type": "object",
+            "required": [
+                "category_id",
+                "thread_id"
+            ],
             "properties": {
                 "category_id": {
                     "type": "string"
@@ -1822,6 +1835,11 @@ const docTemplate = `{
         },
         "dto.TrainModelAgent": {
             "type": "object",
+            "required": [
+                "category_id",
+                "feature_list",
+                "thread_id"
+            ],
             "properties": {
                 "category_id": {
                     "type": "string"
