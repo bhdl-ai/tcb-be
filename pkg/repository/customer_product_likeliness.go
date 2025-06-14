@@ -7,15 +7,15 @@ import (
 )
 
 type CustomerProductLikelinessRepository interface {
-	IRepository[*model.CustomerProductLikeliness]
+	IRepository[*model.CustomerProductLikelihood]
 }
 
 type customerProductLikelinessRepository struct {
-	Repository[*model.CustomerProductLikeliness]
+	Repository[*model.CustomerProductLikelihood]
 }
 
 func NewCustomerProductLikelinessRepository(di do.Injector) (CustomerProductLikelinessRepository, error) {
-	repo, err := NewRepository[*model.CustomerProductLikeliness](di)
+	repo, err := NewRepository[*model.CustomerProductLikelihood](di)
 	if err != nil {
 		return nil, err
 	}
