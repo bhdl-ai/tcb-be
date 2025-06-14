@@ -805,6 +805,198 @@ paths:
         in: query
         name: customer_id
         type: string
+      - description: AgeFrom to filter by
+        in: query
+        name: age_from
+        type: integer
+      - description: AgeTo to filter by
+        in: query
+        name: age_to
+        type: integer
+      - description: Occupation to filter by
+        in: query
+        name: occupation
+        type: string
+      - description: IncomeTier to filter by
+        in: query
+        name: income_tier
+        type: string
+      - description: MaritalStatus to filter by
+        in: query
+        name: marital_status
+        type: string
+      - description: HouseholdSize to filter by
+        in: query
+        name: household_size
+        type: string
+      - description: PreferredLanguage to filter by
+        in: query
+        name: preferred_language
+        type: string
+      - description: TenureYearsFrom to filter by
+        in: query
+        name: tenure_years_from
+        type: integer
+      - description: TenureYearsTo to filter by
+        in: query
+        name: tenure_years_to
+        type: integer
+      - description: AvgBalanceFrom to filter by
+        in: query
+        name: avg_balance_from
+        type: number
+      - description: AvgBalanceTo to filter by
+        in: query
+        name: avg_balance_to
+        type: number
+      - description: MortgageOutstandingFrom to filter by
+        in: query
+        name: mortgage_outstanding_from
+        type: number
+      - description: MortgageOutstandingTo to filter by
+        in: query
+        name: mortgage_outstanding_to
+        type: number
+      - description: InvestmentsAumFrom to filter by
+        in: query
+        name: investments_aum_from
+        type: number
+      - description: InvestmentsAumTo to filter by
+        in: query
+        name: investments_aum_to
+        type: number
+      - description: MonthlySalaryFrom to filter by
+        in: query
+        name: monthly_salary_from
+        type: number
+      - description: MonthlySalaryTo to filter by
+        in: query
+        name: monthly_salary_to
+        type: number
+      - description: TopMcc to filter by
+        in: query
+        name: top_mcc
+        type: string
+      - description: EcomPosRatioFrom to filter by
+        in: query
+        name: ecom_pos_ratio_from
+        type: number
+      - description: EcomPosRatioTo to filter by
+        in: query
+        name: ecom_pos_ratio_to
+        type: number
+      - description: OverseasShareFrom to filter by
+        in: query
+        name: overseas_share_from
+        type: number
+      - description: OverseasShareTo to filter by
+        in: query
+        name: overseas_share_to
+        type: number
+      - description: AvgBillPayAmtFrom to filter by
+        in: query
+        name: avg_bill_pay_amt_from
+        type: number
+      - description: AvgBillPayAmtTo to filter by
+        in: query
+        name: avg_bill_pay_amt_to
+        type: number
+      - description: CashWdFreqFrom to filter by
+        in: query
+        name: cash_wd_freq_from
+        type: integer
+      - description: CashWdFreqTo to filter by
+        in: query
+        name: cash_wd_freq_to
+        type: integer
+      - description: MobileLoginFreqFrom to filter by
+        in: query
+        name: mobile_login_freq_from
+        type: integer
+      - description: MobileLoginFreqTo to filter by
+        in: query
+        name: mobile_login_freq_to
+        type: integer
+      - description: DaysSincePushFrom to filter by
+        in: query
+        name: days_since_push_from
+        type: integer
+      - description: DaysSincePushTo to filter by
+        in: query
+        name: days_since_push_to
+        type: integer
+      - description: PreferredChannel to filter by
+        in: query
+        name: preferred_channel
+        type: string
+      - description: OfferCtrFrom to filter by
+        in: query
+        name: offer_ctr_from
+        type: number
+      - description: OfferCtrTo to filter by
+        in: query
+        name: offer_ctr_to
+        type: number
+      - description: OfferAcceptsFrom to filter by
+        in: query
+        name: offer_accepts_from
+        type: integer
+      - description: OfferAcceptsTo to filter by
+        in: query
+        name: offer_accepts_to
+        type: integer
+      - description: OfferFatigueFrom to filter by
+        in: query
+        name: offer_fatigue_from
+        type: number
+      - description: OfferFatigueTo to filter by
+        in: query
+        name: offer_fatigue_to
+        type: number
+      - description: DeclinedOfferCat to filter by
+        in: query
+        name: declined_offer_cat
+        type: string
+      - description: DayTime to filter by
+        in: query
+        name: day_time
+        type: string
+      - description: SeasonFlag to filter by
+        in: query
+        name: season_flag
+        type: string
+      - description: GeoRegion to filter by
+        in: query
+        name: geo_region
+        type: string
+      - description: Weather to filter by
+        in: query
+        name: weather
+        type: string
+      - description: RtSpendingTrigger to filter by
+        in: query
+        name: rt_spending_trigger
+        type: boolean
+      - description: ClvScoreFrom to filter by
+        in: query
+        name: clv_score_from
+        type: number
+      - description: ClvScoreTo to filter by
+        in: query
+        name: clv_score_to
+        type: number
+      - description: ChurnRiskFrom to filter by
+        in: query
+        name: churn_risk_from
+        type: number
+      - description: ChurnRiskTo to filter by
+        in: query
+        name: churn_risk_to
+        type: number
+      - description: PropensityScores to filter by
+        in: query
+        name: propensity_scores
+        type: string
       produces:
       - application/json
       responses:
