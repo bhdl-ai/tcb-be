@@ -8,4 +8,5 @@ func Inject(di do.Injector) {
 	do.Provide(di, NewUserFeatureSnapshotRepository)
 	do.Provide(di, NewThreadRepository)
 	do.Provide(di, NewCustomerRepository)
+	do.Provide(di, NewCustomerProductLikelinessRepository)
 }

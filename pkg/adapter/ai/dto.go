@@ -17,6 +17,7 @@ type MessageContent struct {
 
 type ListHistory struct {
 	ThreadID string `json:"thread_id"`
+	AgentID  string `json:"agent_id"`
 }
 
 type HistoryResponse struct {

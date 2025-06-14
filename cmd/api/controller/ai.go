@@ -71,9 +71,11 @@ func (a *aiController) TrainModelAgent(c echo.Context) error {
 //	@Tags			AI
 //	@Accept			json
 //	@Produce		json
-//	@Success		200	{object}	api.Response[[]ai.History]	"Success Response"
-//	@Failure		400	{object}	api.Response[string]		"Bad Request"
-//	@Failure		500	{object}	api.Response[string]		"Internal Server Error"
+//	@Param			thread_id	query		string						false	"Thread ID to filter history"
+//	@Param			agent_id	query		string						false	"Agent ID to filter history"
+//	@Success		200			{object}	api.Response[[]ai.History]	"Success Response"
+//	@Failure		400			{object}	api.Response[string]		"Bad Request"
+//	@Failure		500			{object}	api.Response[string]		"Internal Server Error"
 //	@Router			/ai/history [get]
 func (a *aiController) History(c echo.Context) error {
 	return api.Execute(c, a.aiService.History)

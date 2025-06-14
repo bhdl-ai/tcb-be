@@ -123,6 +123,20 @@ const docTemplate = `{
                 ],
                 "summary": "Get AI History",
                 "operationId": "ai-history",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Thread ID to filter history",
+                        "name": "thread_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agent ID to filter history",
+                        "name": "agent_id",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Success Response",

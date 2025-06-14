@@ -581,6 +581,15 @@ paths:
       - application/json
       description: Retrieve AI interaction history
       operationId: ai-history
+      parameters:
+      - description: Thread ID to filter history
+        in: query
+        name: thread_id
+        type: string
+      - description: Agent ID to filter history
+        in: query
+        name: agent_id
+        type: string
       produces:
       - application/json
       responses:
