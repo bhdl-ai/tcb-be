@@ -2,6 +2,7 @@ package dto
 
 import (
 	"tcb-be/pkg/adapter/ai"
+	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/enum"
 )
 
@@ -33,19 +34,6 @@ func (e ExplainModel) ToAIRequest() ai.ExplainModel {
 	}
 }
 
-//	{
-//	 "message": "",
-//	 "model": "gpt-4o-mini",
-//	 "thread_id": "f883ad6b-71f6-4ff1-ae62-b0a43259dd88",
-//	 "user_id": "845e4931-500e-4350-b22f-82d4a67cbce5",
-//	 "agent_config": {
-//	   "spicy_level": 0.8
-//	 },
-//	 "category_config": {
-//	   "category_id": "CreditCard"
-//	 },
-//	 "stream_tokens": true
-//	}
 type FeatureSelect struct {
 	ThreadID   string `json:"thread_id" validate:"required"`
 	Message    string `json:"message"`
@@ -94,5 +82,29 @@ func (t TrainModelAgent) ToAIRequest() ai.TrainModelAgent {
 			"min_samples_leaf":  1,
 			"min_samples_split": 2,
 		},
+	}
+}
+
+type ETL struct {
+	ExtractSchema
+	ThreadID string `json:"thread_id"`
+	Table    string `json:"table" validate:"required"`
+}
+
+func (e ETL) ToAIRequest(cols []DBCol) ai.ETL {
+	return ai.ETL{
+		Catalog:  e.Catalog,
+		DSN:      e.DSN,
+		Schema:   e.Schema,
+		Type:     e.Type,
+		Table:    e.Table,
+		ThreadID: e.ThreadID,
+		Columns: tlf.Map(cols, func(col DBCol) ai.Col {
+			return ai.Col{
+				TableName:  col.TableName,
+				ColumnName: col.ColumnName,
+				DataType:   col.DataType,
+			}
+		}),
 	}
 }

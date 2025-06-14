@@ -277,6 +277,25 @@ definitions:
       table_name:
         type: string
     type: object
+  dto.ETL:
+    properties:
+      catalog:
+        type: string
+      dsn:
+        type: string
+      schema:
+        type: string
+      table:
+        type: string
+      thread_id:
+        type: string
+      type:
+        type: string
+    required:
+    - dsn
+    - table
+    - type
+    type: object
   dto.ExplainModel:
     properties:
       category_id:
@@ -548,6 +567,37 @@ info:
   title: TCB Backend API
   version: "1.0"
 paths:
+  /ai/etl:
+    post:
+      consumes:
+      - application/json
+      description: Perform ETL operations using AI
+      operationId: ai-etl
+      parameters:
+      - description: ETL Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ETL'
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: Success Response
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-string'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-string'
+      summary: ETL Process
+      tags:
+      - AI
   /ai/explain:
     post:
       consumes:

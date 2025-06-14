@@ -21,6 +21,7 @@ import (
 type SchemaExtractService interface {
 	ExtractSchema(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error)
 	ExtractTable(ctx context.Context, req dto.ExtractTable) (api.IResponse, error)
+	ExtractSchemaInternal(req dto.ExtractSchema) (*dto.Schema, error)
 }
 
 type schemaExtractService struct {
@@ -63,7 +64,7 @@ func (s *schemaExtractService) ExtractTable(ctx context.Context, req dto.Extract
 }
 
 func (s *schemaExtractService) ExtractSchema(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error) {
-	res, err := s.extractDB(req)
+	res, err := s.ExtractSchemaInternal(req)
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +93,7 @@ func (s *schemaExtractService) getDB(dbType string, dsn string, catalog string, 
 	return db, nil
 }
 
-func (s *schemaExtractService) extractDB(req dto.ExtractSchema) (*dto.Schema, error) {
+func (s *schemaExtractService) ExtractSchemaInternal(req dto.ExtractSchema) (*dto.Schema, error) {
 	name := ""
 	switch req.Type {
 	case "mysql":

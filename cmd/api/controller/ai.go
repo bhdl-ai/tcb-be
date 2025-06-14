@@ -27,6 +27,7 @@ func (a *aiController) Register(g *echo.Group) {
 	g.POST("/feedback", a.FeedBack)
 	g.POST("/inference", a.Inference)
 	g.GET("/info", a.Info)
+	g.POST("/etl", a.ETL)
 }
 
 // FeatureSelect godoc
@@ -78,6 +79,23 @@ func (a *aiController) TrainModelAgent(c echo.Context) error {
 //	@Router			/ai/explain [post]
 func (a *aiController) Explain(c echo.Context) error {
 	return api.ExecuteEcho(c, a.aiService.Explain)
+}
+
+// ETL godoc
+//
+//	@Summary		ETL Process
+//	@Description	Perform ETL operations using AI
+//	@ID				ai-etl
+//	@Tags			AI
+//	@Accept			json
+//	@Produce		text/event-stream
+//	@Param			request	body		dto.ETL					true	"ETL Request"
+//	@Success		200		{object}	api.Response[string]	"Success Response"
+//	@Failure		400		{object}	api.Response[string]	"Bad Request"
+//	@Failure		500		{object}	api.Response[string]	"Internal Server Error"
+//	@Router			/ai/etl [post]
+func (a *aiController) ETL(c echo.Context) error {
+	return api.ExecuteEcho(c, a.aiService.ETL)
 }
 
 // FeedBack godoc

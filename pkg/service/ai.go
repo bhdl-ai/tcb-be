@@ -11,6 +11,7 @@ import (
 
 	"tcb-be/pkg/adapter/ai"
 	"tcb-be/pkg/common/api"
+	"tcb-be/pkg/common/errors"
 	"tcb-be/pkg/common/gtype"
 	"tcb-be/pkg/common/utility"
 	"tcb-be/pkg/dto"
@@ -25,26 +26,25 @@ type AIService interface {
 	FeedBack(ctx context.Context, req ai.FeedBack) (api.IResponse, error)
 	Inference(ctx context.Context, req ai.Inference) (api.IResponse, error)
 	Info(ctx context.Context) (api.IResponse, error)
+	ETL(c echo.Context, req dto.ETL) (api.IResponse, error)
 }
 
 type aiService struct {
-	aiAdapter   ai.Adapter
-	historyRepo repository.HistoryRepository
+	aiAdapter            ai.Adapter
+	historyRepo          repository.HistoryRepository
+	schemaExtractService SchemaExtractService
 }
 
 func NewAIService(di do.Injector) (AIService, error) {
-	return &aiService{
-		aiAdapter:   do.MustInvoke[ai.Adapter](di),
-		historyRepo: do.MustInvoke[repository.HistoryRepository](di),
-	}, nil
-}
-
-func (a *aiService) History(ctx context.Context, req ai.ListHistory) (api.IResponse, error) {
-	resp, err := a.aiAdapter.History(ctx, req)
+	seService, err := NewSchemaExtractService(di)
 	if err != nil {
 		return nil, err
 	}
-	return api.Success(resp.Messages), nil
+	return &aiService{
+		aiAdapter:            do.MustInvoke[ai.Adapter](di),
+		historyRepo:          do.MustInvoke[repository.HistoryRepository](di),
+		schemaExtractService: seService,
+	}, nil
 }
 
 func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}, handler func(data dto.SSE) error) (api.IResponse, error) {
@@ -119,6 +119,25 @@ func (a *aiService) historyHandler(ctx context.Context, threadID string) func(da
 		}
 		return nil
 	}
+}
+
+func (a *aiService) ETL(c echo.Context, req dto.ETL) (api.IResponse, error) {
+	schema, err := a.schemaExtractService.ExtractSchemaInternal(req.ExtractSchema)
+	if err != nil {
+		return nil, err
+	}
+	tb := schema.Tables[req.Table]
+	if tb == nil {
+		return nil, errors.BadRequest("table %s not found in schema", req.Table)
+	}
+	ctx := c.Request().Context()
+	w := c.Response()
+	sseChan, closeChan, err := a.aiAdapter.ETL(ctx, req.ToAIRequest(tb.Columns))
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call aiAdapter.ETL", "error", err)
+		return nil, err
+	}
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
 }
 
 func (a *aiService) FeatureSelect(c echo.Context, req dto.FeatureSelect) (api.IResponse, error) {

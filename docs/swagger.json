@@ -8,6 +8,53 @@
     },
     "basePath": "/api",
     "paths": {
+        "/ai/etl": {
+            "post": {
+                "description": "Perform ETL operations using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "ETL Process",
+                "operationId": "ai-etl",
+                "parameters": [
+                    {
+                        "description": "ETL Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ETL"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/ai/explain": {
             "post": {
                 "description": "Explain the AI model's behavior",
@@ -1494,6 +1541,34 @@
                     "type": "string"
                 },
                 "table_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ETL": {
+            "type": "object",
+            "required": [
+                "dsn",
+                "table",
+                "type"
+            ],
+            "properties": {
+                "catalog": {
+                    "type": "string"
+                },
+                "dsn": {
+                    "type": "string"
+                },
+                "schema": {
+                    "type": "string"
+                },
+                "table": {
+                    "type": "string"
+                },
+                "thread_id": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
