@@ -3,6 +3,7 @@ package model
 type Product struct {
 	Model
 	ProductId         string  `gorm:"type:TEXT"`
+	Name              string  `gorm:"type:TEXT"`
 	Category          string  `gorm:"type:TEXT"`
 	Tier              string  `gorm:"type:TEXT"`
 	Apr               float64 `gorm:"type:FLOAT"`

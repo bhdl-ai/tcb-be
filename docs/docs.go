@@ -1321,6 +1321,9 @@ const docTemplate = `{
                 "merchantIndustry": {
                     "type": "string"
                 },
+                "name": {
+                    "type": "string"
+                },
                 "offerDates": {
                     "type": "string"
                 },

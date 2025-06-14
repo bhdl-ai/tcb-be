@@ -419,6 +419,8 @@ definitions:
         type: number
       merchantIndustry:
         type: string
+      name:
+        type: string
       offerDates:
         type: string
       popularityTrend:

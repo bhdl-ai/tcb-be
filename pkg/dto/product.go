@@ -7,6 +7,7 @@ import (
 
 type Product struct {
 	DTO
+	Name              string  `json:"name"`
 	ProductId         string  `json:"productId"`
 	Category          string  `json:"category"`
 	Tier              string  `json:"tier"`
