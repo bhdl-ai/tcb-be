@@ -84,6 +84,7 @@ func (c *customerController) Register(g *echo.Group) {
 //	@Param			churn_risk_from				query		float64							false	"ChurnRiskFrom to filter by"
 //	@Param			churn_risk_to				query		float64							false	"ChurnRiskTo to filter by"
 //	@Param			propensity_scores			query		string							false	"PropensityScores to filter by"
+//	@Param			likelihood					query		float64							false	"Likelihood threshold for filtering"
 //	@Success		200							{object}	api.Response[[]dto.Customer]	"Success Response"
 //	@Failure		400							{object}	api.Response[string]			"Bad Request"
 //	@Failure		500							{object}	api.Response[string]			"Internal Server Error"

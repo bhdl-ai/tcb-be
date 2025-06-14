@@ -129,10 +129,10 @@ func (r *Repository[T]) FindAll(ctx context.Context, q query.Applier, preloads .
 func (r *Repository[T]) FindMany(ctx context.Context, q query.Applier, p *pagination.Page, preloads ...preload.Applier) ([]T, error) {
 	db := r.DB(ctx).Model(new(T))
 	// count
-	db = q.ApplyQuery(db)
 	for _, pl := range preloads {
 		db = pl.ApplyPreload(db)
 	}
+	db = q.ApplyQuery(db)
 	var res []T
 	if p != nil {
 		var total int64

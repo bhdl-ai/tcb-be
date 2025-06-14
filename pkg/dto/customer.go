@@ -96,10 +96,12 @@ type ListCustomer struct {
 	ChurnRiskFrom           float64 `query:"churn_risk_from"`
 	ChurnRiskTo             float64 `query:"churn_risk_to"`
 	PropensityScores        string  `query:"propensity_scores"`
+	Likelihood              float64 `query:"likelihood"`
 }
 
 func (l ListCustomer) Query() query.Applier {
 	return query.And(
+		query.Cmp("customer_product_likelihood.likelihood", ">=", l.Likelihood),
 		query.NonZero(l.UserID,
 			query.Equal("user_id", l.UserID),
 		),

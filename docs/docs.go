@@ -748,6 +748,12 @@ const docTemplate = `{
                         "description": "PropensityScores to filter by",
                         "name": "propensity_scores",
                         "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Likelihood threshold for filtering",
+                        "name": "likelihood",
+                        "in": "query"
                     }
                 ],
                 "responses": {

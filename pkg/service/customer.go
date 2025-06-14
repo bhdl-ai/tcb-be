@@ -7,6 +7,7 @@ import (
 	"github.com/samber/do/v2"
 
 	"tcb-be/pkg/common/api"
+	"tcb-be/pkg/common/logic/query/preload"
 	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/dto"
 	"tcb-be/pkg/mapper"
@@ -33,7 +34,9 @@ func NewCustomerService(di do.Injector) (CustomerService, error) {
 func (c *customerService) List(ctx context.Context, req dto.ListCustomer) (api.IResponse, error) {
 	q := req.Query()
 	p := &req.Page
-	customers, err := c.customerRepo.FindMany(ctx, q, p)
+	customers, err := c.customerRepo.FindMany(ctx, q, p,
+		preload.InnerJoin("INNER JOIN customer_product_likelihood ON customer_product_likelihood.user_id = customers.user_id"),
+	)
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call customerRepo.FindMany", "error", err, "req", req)
 		return nil, err
