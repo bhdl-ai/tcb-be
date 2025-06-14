@@ -15,8 +15,15 @@ type Category struct {
 type ListCategory struct {
 	pagination.Page
 	CategoryId string `query:"category_id"`
+	Name string `query:"name"`
 }
 
 func (l ListCategory) Query() query.Applier {
-	return query.NonZero(l.CategoryId, query.Like("category", l.CategoryId))
+	return query.And(
+    query.NonZero(l.CategoryId,
+      query.Like("category_id", l.CategoryId),
+      ),
+    query.NonZero(l.Name,
+      query.Like("name", l.Name)),
+    )
 }
