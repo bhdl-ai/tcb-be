@@ -724,6 +724,38 @@ paths:
       summary: Train Model Agent
       tags:
       - AI
+  /category:
+    get:
+      consumes:
+      - application/json
+      operationId: list-categories
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Category name filter
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_string'
+      summary: List categories
+      tags:
+      - Category
   /chart:
     post:
       consumes:
@@ -836,38 +868,6 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-array_dto_Product'
       summary: List products
-      tags:
-      - Product
-  /product/category:
-    get:
-      consumes:
-      - application/json
-      operationId: list-product-categories
-      parameters:
-      - description: Page
-        in: query
-        name: page
-        type: integer
-      - description: Limit
-        in: query
-        name: limit
-        type: integer
-      - description: Category name filter
-        in: query
-        name: name
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/api.Response-array_string'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/api.Response-array_string'
-      summary: List product categories
       tags:
       - Product
   /schema-extract:

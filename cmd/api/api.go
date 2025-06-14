@@ -60,6 +60,7 @@ func runAPI(ctx context.Context) error {
 		controller.NewThreadController(di),
 		controller.NewCustomerController(di),
 		controller.NewSchemaExtractController(di),
+		controller.NewCategoryController(di),
 	}
 	for _, c := range controllers {
 		c.Register(route)

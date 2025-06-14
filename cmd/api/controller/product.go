@@ -22,7 +22,6 @@ func NewProductController(di do.Injector) api.Controller {
 func (p *productController) Register(g *echo.Group) {
 	g = g.Group("/product")
 	g.GET("", p.List)
-	g.GET("/category", p.ListCategory)
 }
 
 // List
@@ -40,22 +39,4 @@ func (p *productController) Register(g *echo.Group) {
 //	@router		/product [get]
 func (p *productController) List(c echo.Context) error {
 	return api.Execute(c, p.productService.List)
-}
-
-// ListCategory godoc
-//
-//	@title		List product categories
-//	@summary	List product categories
-//	@id			list-product-categories
-//	@tags		Product
-//	@accept		json
-//	@produce	json
-//	@param		page	query		int		false	"Page"
-//	@param		limit	query		int		false	"Limit"
-//	@param		name	query		string	false	"Category name filter"
-//	@success	200		{object}	api.Response[[]string]
-//	@failure	400		{object}	api.Response[[]string]
-//	@router		/product/category [get]
-func (p *productController) ListCategory(c echo.Context) error {
-	return api.Execute(c, p.productService.ListCategory)
 }
