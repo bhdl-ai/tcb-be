@@ -66,7 +66,7 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}, handle
 				messageData, err := utility.MapToStruct[ai.MessageContent](sse.Content)
 				if err == nil {
 					if messageData.Type == "tool" {
-						var contentJson utility.Map
+						var contentJson map[string]any
 						if err := json.Unmarshal([]byte(messageData.Content.(string)), &contentJson); err == nil {
 							messageData.Content = contentJson
 						}

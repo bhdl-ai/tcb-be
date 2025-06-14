@@ -21,12 +21,7 @@ func NewChartController(di do.Injector) api.Controller {
 
 func (c *chartController) Register(g *echo.Group) {
 	g = g.Group("/chart")
-	g.GET("", c.List)
 	g.POST("", c.GetChart)
-}
-
-func (c *chartController) List(e echo.Context) error {
-	return api.ExecuteInfo(e, c.chartService.List)
 }
 
 // GetChart godoc
