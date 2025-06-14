@@ -20,6 +20,7 @@ type Adapter interface {
 	History(ctx context.Context, req ListHistory) (*HistoryResponse, error)
 	TrainModelAgent(ctx context.Context, data TrainModelAgent) (chan SSE, chan struct{}, error)
 	Explain(ctx context.Context, data ExplainModel) (chan SSE, chan struct{}, error)
+	ETL(ctx context.Context, data ETL) (chan SSE, chan struct{}, error)
 	FeedBack(ctx context.Context, data FeedBack) (any, error)
 	Inference(ctx context.Context, data Inference) (any, error)
 	Info(ctx context.Context) (*InfoResponse, error)
@@ -33,6 +34,7 @@ const (
 	inferenceEndpoint          = "/inference"
 	infoEndpoint               = "/info"
 	explainEndpoint            = "/explain_model_agent/stream"
+	etlEndpoint                = "/etl/clean/stream"
 )
 
 type aiAdapter struct {
@@ -161,5 +163,10 @@ func (a *aiAdapter) Info(ctx context.Context) (*InfoResponse, error) {
 
 func (a *aiAdapter) Explain(ctx context.Context, data ExplainModel) (chan SSE, chan struct{}, error) {
 	url := a.conf.BaseURL + explainEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) ETL(ctx context.Context, data ETL) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + etlEndpoint
 	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
 }

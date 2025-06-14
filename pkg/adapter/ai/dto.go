@@ -90,3 +90,18 @@ type ExplainModel struct {
 	StreamTokens       bool           `json:"stream_tokens"`
 	ModelExplainConfig map[string]any `json:"model_explain_config"`
 }
+
+type Col struct {
+	TableName  string `json:"table_name"`
+	ColumnName string `json:"column_name"`
+	DataType   string `json:"data_type"`
+}
+type ETL struct {
+	Catalog  string `json:"catalog"`
+	DSN      string `json:"dsn"`
+	Schema   string `json:"schema"`
+	Type     string `json:"type"`
+	Table    string `json:"table"`
+	ThreadID string `json:"thread_id"`
+	Columns  []Col  `json:"columns"`
+}
