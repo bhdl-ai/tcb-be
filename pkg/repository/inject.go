@@ -10,4 +10,5 @@ func Inject(di do.Injector) {
 	do.Provide(di, NewCustomerRepository)
 	do.Provide(di, NewCustomerProductLikelinessRepository)
 	do.Provide(di, NewCategoryRepository)
+	do.Provide(di, NewHistoryRepository)
 }
