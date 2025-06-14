@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"github.com/samber/do/v2"
 	"gorm.io/driver/mysql"
@@ -11,47 +13,99 @@ import (
 	"tcb-be/pkg/common/api"
 	"tcb-be/pkg/common/errors"
 	"tcb-be/pkg/common/logic/query"
+	"tcb-be/pkg/common/memcache"
 	"tcb-be/pkg/common/utility/tlf"
 	"tcb-be/pkg/dto"
 )
 
 type SchemaExtractService interface {
-	Extract(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error)
+	ExtractSchema(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error)
+	ExtractTable(ctx context.Context, req dto.ExtractTable) (api.IResponse, error)
 }
 
 type schemaExtractService struct {
+	dbCache memcache.Cache[*gorm.DB]
 }
 
 func NewSchemaExtractService(di do.Injector) (SchemaExtractService, error) {
-	return &schemaExtractService{}, nil
+	return &schemaExtractService{
+		dbCache: memcache.New[*gorm.DB](time.Minute * 30),
+	}, nil
+
 }
 
-func (s *schemaExtractService) Extract(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error) {
-	res, err := extractDB(req)
+func hashDB(dsn string, catalog string, schema string) string {
+	return fmt.Sprintf("%s:%s:%s", dsn, catalog, schema)
+}
+
+func (s *schemaExtractService) ExtractTable(ctx context.Context, req dto.ExtractTable) (api.IResponse, error) {
+	db, err := s.getDB(req.Type, req.DSN, req.Catalog, req.Schema)
+	if err != nil {
+		return nil, err
+	}
+	p := &req.Page
+	db = db.Table(req.Table)
+	db = p.Apply(db)
+	it, err := db.Rows()
+	if err != nil {
+		return nil, err
+	}
+	defer it.Close()
+	res := make([]dto.Row, 0)
+	for it.Next() {
+		var now map[string]any
+		if err := db.ScanRows(it, &now); err != nil {
+			return nil, err
+		}
+		res = append(res, now)
+	}
+	return api.Success(res).WithPagination(p).WithMessage("ok"), nil
+}
+
+func (s *schemaExtractService) ExtractSchema(ctx context.Context, req dto.ExtractSchema) (api.IResponse, error) {
+	res, err := s.extractDB(req)
 	if err != nil {
 		return nil, err
 	}
 	return api.Success(res).WithMessage("success"), nil
 }
 
-func extractDB(req dto.ExtractSchema) (*dto.Schema, error) {
-	name := ""
+func (s *schemaExtractService) getDB(dbType string, dsn string, catalog string, schema string) (*gorm.DB, error) {
+	key := hashDB(dsn, catalog, schema)
+	if db, ok := s.dbCache.Get(key); ok {
+		return db, nil
+	}
 	var dialect gorm.Dialector
-	switch req.Type {
+	switch dbType {
 	case "mysql":
-		name = req.Schema
-		dialect = mysql.Open(req.DSN)
+		dialect = mysql.Open(dsn)
 	case "postgresql", "pq":
-		name = req.Catalog + "." + req.Schema
-		dialect = postgres.Open(req.DSN)
+		dialect = postgres.Open(dsn)
 	default:
-		return nil, errors.BadRequest("unsupported(yet) database type: %s", req.Type)
+		return nil, errors.BadRequest("unsupported(yet) database type: %s", dbType)
 	}
 	db, err := gorm.Open(dialect, &gorm.Config{})
 	if err != nil {
+		return nil, errors.BadRequest("failed to connect to database: %s", err.Error())
+	}
+	s.dbCache.Set(key, db)
+	return db, nil
+}
+
+func (s *schemaExtractService) extractDB(req dto.ExtractSchema) (*dto.Schema, error) {
+	name := ""
+	switch req.Type {
+	case "mysql":
+		name = req.Schema
+	case "postgresql", "pq":
+		name = req.Catalog + "." + req.Schema
+	default:
+		return nil, errors.BadRequest("unsupported(yet) database type: %s", req.Type)
+	}
+	db, err := s.getDB(req.Type, req.DSN, req.Catalog, req.Schema)
+	if err != nil {
 		return nil, err
 	}
-	db = db.Debug()
 	q := query.Simple().Equal("table_schema", req.Schema).Equal("table_type", "BASE TABLE").Equal("table_catalog", req.Catalog)
 	tableNames := make([]string, 0)
 	if err := q.ApplyQuery(db.Table("information_schema.tables")).Pluck("table_name", &tableNames).Error; err != nil {

@@ -1,11 +1,21 @@
 package dto
 
+import "tcb-be/pkg/common/logic/query/pagination"
+
 type ExtractSchema struct {
 	Type    string `json:"type" validate:"required"`
 	DSN     string `json:"dsn" validate:"required"`
 	Catalog string `json:"catalog"`
 	Schema  string `json:"schema"`
 }
+
+type ExtractTable struct {
+	pagination.Page
+	ExtractSchema
+	Table string `json:"table" validate:"required"`
+}
+
+type Row map[string]any
 
 type DBCol struct {
 	TableName  string `json:"table_name"`

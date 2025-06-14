@@ -502,7 +502,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "Schema Extract"
+                    "Schema"
                 ],
                 "summary": "Extract schema from database",
                 "parameters": [
@@ -533,6 +533,52 @@ const docTemplate = `{
                         "description": "Internal Server Error",
                         "schema": {
                             "$ref": "#/definitions/api.Response-dto_Schema"
+                        }
+                    }
+                }
+            }
+        },
+        "/schema-extract/table": {
+            "post": {
+                "description": "Extract table data from database",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Schema"
+                ],
+                "summary": "Extract table data from database",
+                "parameters": [
+                    {
+                        "description": "Extract Table Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ExtractTable"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Table Data Extract Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Row"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Row"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_Row"
                         }
                     }
                 }
@@ -951,6 +997,21 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_Row": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_Thread": {
             "type": "object",
             "properties": {
@@ -1200,6 +1261,47 @@ const docTemplate = `{
                 },
                 "schema": {
                     "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ExtractTable": {
+            "type": "object",
+            "required": [
+                "dsn",
+                "table",
+                "type"
+            ],
+            "properties": {
+                "catalog": {
+                    "type": "string"
+                },
+                "dsn": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "order": {
+                    "type": "string"
+                },
+                "page": {
+                    "description": "start from 1",
+                    "type": "integer"
+                },
+                "schema": {
+                    "type": "string"
+                },
+                "table": {
+                    "type": "string"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "total_page": {
+                    "type": "integer"
                 },
                 "type": {
                     "type": "string"
