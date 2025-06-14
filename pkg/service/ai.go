@@ -103,7 +103,7 @@ func (a *aiService) historyHandler(ctx context.Context, threadID string) func(da
 			Type:      messageData["type"].(string),
 		}
 		switch his.Type {
-		case "custom":
+		case "custom", "model_training_result":
 			var res any
 			if err := json.Unmarshal([]byte(messageData["content"].(string)), &res); err != nil {
 				return err
@@ -181,6 +181,16 @@ func (a *aiService) TrainModelAgent(c echo.Context, req dto.TrainModelAgent) (ap
 	sseChan, closeChan, err := a.aiAdapter.TrainModelAgent(ctx, req.ToAIRequest())
 	if err != nil {
 		slog.ErrorContext(ctx, "error when call aiAdapter.TrainModelAgent", "error", err)
+		return nil, err
+	}
+	his := &model.History{
+		CreatedAt: time.Now(),
+		Sender:    "user",
+		ThreadID:  req.ThreadID,
+		Type:      "message",
+		Content:   req.Message,
+	}
+	if err := a.historyRepo.Create(ctx, his); err != nil {
 		return nil, err
 	}
 	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
