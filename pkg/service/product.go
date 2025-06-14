@@ -36,7 +36,7 @@ func (s *productService) List(ctx context.Context, req dto.ListProduct) (api.IRe
 	if err != nil {
 		return nil, err
 	}
-	return api.Success(tlf.Map(products, mapper.ProductToDTO)).WithMessage("success"), nil
+	return api.Success(tlf.Map(products, mapper.ProductToDTO)).WithPagination(p).WithMessage("success"), nil
 }
 
 func (s *productService) ListCategory(ctx context.Context) (api.IResponse, error) {
