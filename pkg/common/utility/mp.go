@@ -14,18 +14,8 @@ func MapToStruct[T any](m any) (T, error) {
 	return result, nil
 }
 
-type Map map[string]any
-
-func (m Map) String() string {
-	raw, err := json.Marshal(m)
-	if err != nil {
-		return "null"
-	}
-	return string(raw)
-}
-
-func StructToMap(m any) Map {
-	var result Map
+func StructToMap[T any](m T) map[string]any {
+	var result map[string]any
 	raw, err := json.Marshal(m)
 	if err != nil {
 		return nil
