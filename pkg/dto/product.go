@@ -49,3 +49,20 @@ func (l ListProduct) Query() query.Applier {
 		query.NonZero(l.Tier, query.Equal("tier", l.Tier)),
 	)
 }
+
+type RecommendProduct struct {
+	pagination.Page
+	UserID     string  `param:"user_id" validate:"required"`
+	Likelihood float64 `query:"likelihood"`
+}
+
+func (r RecommendProduct) InnerQuery() query.Applier {
+	return query.And(
+		query.Equal("user_id", r.UserID),
+		query.Cmp("likelihood", ">=", r.Likelihood),
+	)
+}
+
+func (r RecommendProduct) OuterQuery() query.Applier {
+	return query.And()
+}

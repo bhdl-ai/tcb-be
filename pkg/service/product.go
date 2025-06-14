@@ -16,7 +16,6 @@ import (
 
 type ProductService interface {
 	List(ctx context.Context, req dto.ListProduct) (api.IResponse, error)
-	ListCategory(ctx context.Context, req dto.ListCategory) (api.IResponse, error)
 }
 
 type productService struct {

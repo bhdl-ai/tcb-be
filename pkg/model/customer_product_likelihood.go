@@ -1,10 +1,20 @@
 package model
 
+import (
+	"time"
+
+	"tcb-be/pkg/common/gtype"
+)
+
 type CustomerProductLikelihood struct {
-	Customer   string
-	Product    string
+	CreatedAt  time.Time
+	UserID     string
+	CategoryID string
+	ProductID  string
 	Likelihood float64
-	Metadata   map[string]any
+	ModelID    string
+	Metadata   gtype.JSON[map[string]any]
+	Product    *Product `gorm:"foreignKey:ProductID;references:ProductID"`
 }
 
 func (CustomerProductLikelihood) TableName() string {

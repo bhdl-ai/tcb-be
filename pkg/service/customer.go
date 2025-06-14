@@ -15,15 +15,18 @@ import (
 
 type CustomerService interface {
 	List(ctx context.Context, req dto.ListCustomer) (api.IResponse, error)
+	Recommend(ctx context.Context, req dto.RecommendProduct) (api.IResponse, error)
 }
 
 type customerService struct {
-	customerRepo repository.CustomerRepository
+	customerRepo                  repository.CustomerRepository
+	customerProductLikelihoodRepo repository.CustomerProductLikelihoodRepository
 }
 
 func NewCustomerService(di do.Injector) (CustomerService, error) {
 	return &customerService{
-		customerRepo: do.MustInvoke[repository.CustomerRepository](di),
+		customerRepo:                  do.MustInvoke[repository.CustomerRepository](di),
+		customerProductLikelihoodRepo: do.MustInvoke[repository.CustomerProductLikelihoodRepository](di),
 	}, nil
 }
 
@@ -36,4 +39,16 @@ func (c *customerService) List(ctx context.Context, req dto.ListCustomer) (api.I
 		return nil, err
 	}
 	return api.Success(tlf.Map(customers, mapper.Customer.ToDTO)).WithPagination(p).WithMessage("ok"), nil
+}
+
+func (c *customerService) Recommend(ctx context.Context, req dto.RecommendProduct) (api.IResponse, error) {
+	p := &req.Page
+	innerQ := req.InnerQuery()
+	outerQ := req.OuterQuery()
+	products, err := c.customerProductLikelihoodRepo.ListMostLikelihood(ctx, innerQ, outerQ, p)
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call Recommend", "error", err, "req", req)
+		return nil, err
+	}
+	return api.Success(tlf.Map(products, mapper.CustomerProductLikelihood.ToDTO)).WithPagination(p).WithMessage("ok"), nil
 }
