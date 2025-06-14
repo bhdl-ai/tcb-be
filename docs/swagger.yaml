@@ -383,67 +383,57 @@ definitions:
     properties:
       apr:
         type: number
-      budgetRemaining:
+      budget_remaining:
         type: number
-      bundleDepth:
+      bundle_depth:
         type: number
       category:
         type: string
       channels:
         type: string
-      complianceTag:
+      compliance_tag:
         type: string
-      costToBank:
+      cost_to_bank:
         type: number
-      created_at:
-        type: integer
-      created_by:
-        type: string
-      crossSellScore:
+      cross_sell_score:
         type: number
       eligibility:
         type: string
-      expectedUtility:
+      expected_utility:
         type: number
-      geoApplic:
+      geo_applic:
         type: string
-      histConvRate:
+      hist_conv_rate:
         type: number
-      histProfit:
+      hist_profit:
         type: number
-      id:
-        type: integer
-      launchRecencyDays:
+      launch_recency_days:
         type: number
-      maxRedemptions:
+      max_redemptions:
         type: number
-      merchantIndustry:
+      merchant_industry:
         type: string
       name:
         type: string
-      offerDates:
+      offer_dates:
         type: string
-      popularityTrend:
+      popularity_trend:
         type: string
-      productId:
+      product_id:
         type: string
-      rewardType:
+      reward_type:
         type: string
-      rewardValue:
+      reward_value:
         type: number
-      riskAdjMargin:
+      risk_adj_margin:
         type: number
-      targetSegments:
+      target_segments:
         type: string
-      tenorMonths:
+      tenor_months:
         type: number
       tier:
         type: string
-      updated_at:
-        type: integer
-      updated_by:
-        type: string
-      validWindow:
+      valid_window:
         type: string
     type: object
   dto.Schema:

@@ -10,7 +10,6 @@ func ProductToDTO(m *model.Product) *dto.Product {
 		return nil
 	}
 	return &dto.Product{
-		DTO:               BaseToDTO(m.Model),
 		Name:              m.Name,
 		ProductId:         m.ProductId,
 		Category:          m.Category,

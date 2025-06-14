@@ -1,8 +1,7 @@
 package model
 
 type Product struct {
-	Model
-	ProductId         string  `gorm:"type:TEXT"`
+	ProductId         string  `gorm:"type:TEXT;primaryKey"`
 	Name              string  `gorm:"type:TEXT"`
 	Category          string  `gorm:"type:TEXT"`
 	Tier              string  `gorm:"type:TEXT"`
