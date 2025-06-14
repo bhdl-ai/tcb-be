@@ -23,6 +23,7 @@ func (t *threadController) Register(e *echo.Group) {
 	e = e.Group("/thread")
 	e.GET("", t.List)
 	e.POST("", t.Create)
+	e.GET("/:thread_id/history", t.History)
 }
 
 // List godoc
@@ -58,4 +59,20 @@ func (t *threadController) List(e echo.Context) error {
 //	@Router			/thread [post]
 func (t *threadController) Create(e echo.Context) error {
 	return api.Execute(e, t.threadService.Create)
+}
+
+// History godoc
+//
+//	@Summary		Get thread history
+//	@Description	Get thread history
+//	@Tags			Thread
+//	@Accept			json
+//	@Produce		json
+//	@Param			thread_id	path		string						true	"Thread ID"
+//	@Success		200			{object}	api.Response[[]dto.History]	"Success"
+//	@Failure		400			{object}	api.Response[[]dto.History]	"Bad Request"
+//	@Failure		500			{object}	api.Response[[]dto.History]	"Internal Server Error"
+//	@Router			/thread/{thread_id}/history [get]
+func (t *threadController) History(e echo.Context) error {
+	return api.Execute(e, t.threadService.History)
 }

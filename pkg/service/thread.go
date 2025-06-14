@@ -18,16 +18,31 @@ import (
 type ThreadService interface {
 	List(ctx context.Context, req dto.ListThread) (api.IResponse, error)
 	Create(ctx context.Context, req dto.CreateThread) (api.IResponse, error)
+	History(ctx context.Context, req dto.ListHistory) (api.IResponse, error)
 }
 
 type threadService struct {
-	threadRepo repository.ThreadRepository
+	threadRepo  repository.ThreadRepository
+	historyRepo repository.HistoryRepository
 }
 
 func NewThreadService(di do.Injector) (ThreadService, error) {
 	return &threadService{
-		threadRepo: do.MustInvoke[repository.ThreadRepository](di),
+		threadRepo:  do.MustInvoke[repository.ThreadRepository](di),
+		historyRepo: do.MustInvoke[repository.HistoryRepository](di),
 	}, nil
+}
+
+func (s *threadService) History(ctx context.Context, req dto.ListHistory) (api.IResponse, error) {
+	q := req.Query()
+	p := &req.Page
+	p.Order = "-id"
+	histories, err := s.historyRepo.FindMany(ctx, q, p)
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call historyRepo.FindMany", "error", err, "req", req)
+		return nil, err
+	}
+	return api.Success(tlf.Map(histories, mapper.History.ToDTO)).WithPagination(p).WithMessage("ok"), nil
 }
 
 func (s *threadService) List(ctx context.Context, req dto.ListThread) (api.IResponse, error) {

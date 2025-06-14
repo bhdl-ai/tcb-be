@@ -165,6 +165,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_History:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.History'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_Product:
     properties:
       data:
@@ -416,6 +425,26 @@ definitions:
         items:
           $ref: '#/definitions/dto.GetChart'
         type: array
+    type: object
+  dto.History:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: integer
+      data:
+        description: Use any for flexible data types
+      id:
+        type: integer
+      sender:
+        type: string
+      thread_id:
+        type: string
+      type:
+        type: string
+    required:
+    - content
+    - type
     type: object
   dto.Product:
     properties:
@@ -1218,6 +1247,35 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-dto_Thread'
       summary: Create thread
+      tags:
+      - Thread
+  /thread/{thread_id}/history:
+    get:
+      consumes:
+      - application/json
+      description: Get thread history
+      parameters:
+      - description: Thread ID
+        in: path
+        name: thread_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_History'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_History'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_History'
+      summary: Get thread history
       tags:
       - Thread
 swagger: "2.0"

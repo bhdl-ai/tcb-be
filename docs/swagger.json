@@ -1033,6 +1033,50 @@
                     }
                 }
             }
+        },
+        "/thread/{thread_id}/history": {
+            "get": {
+                "description": "Get thread history",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Thread"
+                ],
+                "summary": "Get thread history",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Thread ID",
+                        "name": "thread_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_History"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_History"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_History"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -1277,6 +1321,20 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/dto.Customer"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "api.Response-array_dto_History": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.History"
                     }
                 },
                 "metadata": {
@@ -1661,6 +1719,36 @@
                     "items": {
                         "$ref": "#/definitions/dto.GetChart"
                     }
+                }
+            }
+        },
+        "dto.History": {
+            "type": "object",
+            "required": [
+                "content",
+                "type"
+            ],
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "integer"
+                },
+                "data": {
+                    "description": "Use any for flexible data types"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "sender": {
+                    "type": "string"
+                },
+                "thread_id": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },

@@ -4,14 +4,18 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
+	"time"
 
 	"github.com/labstack/echo/v4"
 	"github.com/samber/do/v2"
 
 	"tcb-be/pkg/adapter/ai"
 	"tcb-be/pkg/common/api"
+	"tcb-be/pkg/common/gtype"
 	"tcb-be/pkg/common/utility"
 	"tcb-be/pkg/dto"
+	"tcb-be/pkg/model"
+	"tcb-be/pkg/repository"
 )
 
 type AIService interface {
@@ -24,12 +28,14 @@ type AIService interface {
 }
 
 type aiService struct {
-	aiAdapter ai.Adapter
+	aiAdapter   ai.Adapter
+	historyRepo repository.HistoryRepository
 }
 
 func NewAIService(di do.Injector) (AIService, error) {
 	return &aiService{
-		aiAdapter: do.MustInvoke[ai.Adapter](di),
+		aiAdapter:   do.MustInvoke[ai.Adapter](di),
+		historyRepo: do.MustInvoke[repository.HistoryRepository](di),
 	}, nil
 }
 
@@ -41,7 +47,7 @@ func (a *aiService) History(ctx context.Context, req ai.ListHistory) (api.IRespo
 	return api.Success(resp.Messages), nil
 }
 
-func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}) (api.IResponse, error) {
+func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}, handler func(data dto.SSE) error) (api.IResponse, error) {
 	w.Header().Set(echo.HeaderContentType, "text/event-stream")
 	w.Header().Set(echo.HeaderCacheControl, "no-cache")
 	w.Header().Set(echo.HeaderConnection, "keep-alive")
@@ -50,7 +56,6 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}) (api.I
 		case <-close:
 			return api.Success("ok"), nil
 		case sse := <-sseChan:
-
 			data := dto.SSE{
 				Event: sse.Type,
 				Data:  sse.Content,
@@ -59,7 +64,7 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}) (api.I
 				messageData, err := utility.MapToStruct[ai.MessageContent](sse.Content)
 				if err == nil {
 					if messageData.Type == "tool" {
-						var contentJson any
+						var contentJson utility.Map
 						if err := json.Unmarshal([]byte(messageData.Content.(string)), &contentJson); err == nil {
 							messageData.Content = contentJson
 						}
@@ -68,11 +73,49 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}) (api.I
 				}
 
 			}
+			if handler != nil {
+				if err := handler(data); err != nil {
+					return nil, err
+				}
+			}
 			if err := data.Write(w); err != nil {
 				return nil, err
 			}
 			w.Flush()
 		}
+	}
+}
+
+func (a *aiService) historyHandler(ctx context.Context, threadID string) func(data dto.SSE) error {
+	return func(data dto.SSE) error {
+
+		if data.Event != "message" {
+			return nil
+		}
+		messageData := utility.StructToMap(data.Data)
+
+		his := &model.History{
+			CreatedAt: time.Now(),
+			Sender:    "system",
+			ThreadID:  threadID,
+			Type:      messageData["type"].(string),
+		}
+		switch his.Type {
+		case "custom":
+			var res any
+			if err := json.Unmarshal([]byte(messageData["content"].(string)), &res); err != nil {
+				return err
+			}
+			his.Data = gtype.Wrap(res)
+		case "message", "ai":
+			his.Content = messageData["content"].(string)
+		case "tool":
+			his.Data = gtype.Wrap(messageData["content"])
+		}
+		if err := a.historyRepo.Create(ctx, his); err != nil {
+			return err
+		}
+		return nil
 	}
 }
 
@@ -85,7 +128,17 @@ func (a *aiService) FeatureSelect(c echo.Context, req ai.FeatureSelection) (api.
 		slog.ErrorContext(ctx, "error when call aiAdapter.FeatureSelect", "error", err)
 		return nil, err
 	}
-	return sseWrite(w, sseChan, closeChan)
+	his := &model.History{
+		CreatedAt: time.Now(),
+		Sender:    "user",
+		ThreadID:  req.ThreadID,
+		Type:      "message",
+		Content:   req.Message,
+	}
+	if err := a.historyRepo.Create(ctx, his); err != nil {
+		return nil, err
+	}
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
 }
 
 func (a *aiService) TrainModelAgent(c echo.Context, req ai.TrainModelAgent) (api.IResponse, error) {
@@ -97,7 +150,7 @@ func (a *aiService) TrainModelAgent(c echo.Context, req ai.TrainModelAgent) (api
 		slog.ErrorContext(ctx, "error when call aiAdapter.TrainModelAgent", "error", err)
 		return nil, err
 	}
-	return sseWrite(w, sseChan, closeChan)
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
 }
 
 func (a *aiService) FeedBack(ctx context.Context, req ai.FeedBack) (api.IResponse, error) {
