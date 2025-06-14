@@ -43,3 +43,12 @@ type ListProduct struct {
 func (l ListProduct) Query() query.Applier {
 	return query.NonZero(l.Category, query.Equal("category", l.Category))
 }
+
+type ListCategory struct {
+	pagination.Page
+	Name string `query:"name"`
+}
+
+func (l ListCategory) Query() query.Applier {
+	return query.NonZero(l.Name, query.Like("category", l.Name))
+}

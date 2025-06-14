@@ -50,9 +50,12 @@ func (p *productController) List(c echo.Context) error {
 //	@tags		Product
 //	@accept		json
 //	@produce	json
-//	@success	200	{object}	api.Response[[]string]
-//	@failure	400	{object}	api.Response[[]string]
+//	@param		page	query		int		false	"Page"
+//	@param		limit	query		int		false	"Limit"
+//	@param		name	query		string	false	"Category name filter"
+//	@success	200		{object}	api.Response[[]string]
+//	@failure	400		{object}	api.Response[[]string]
 //	@router		/product/category [get]
 func (p *productController) ListCategory(c echo.Context) error {
-	return api.ExecuteInfo(c, p.productService.ListCategory)
+	return api.Execute(c, p.productService.ListCategory)
 }

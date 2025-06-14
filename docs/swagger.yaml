@@ -843,6 +843,19 @@ paths:
       consumes:
       - application/json
       operationId: list-product-categories
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Category name filter
+        in: query
+        name: name
+        type: string
       produces:
       - application/json
       responses:
