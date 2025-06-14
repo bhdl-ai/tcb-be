@@ -15,6 +15,53 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/ai/code-clean": {
+            "post": {
+                "description": "Clean code using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Clean Code",
+                "operationId": "ai-code-clean",
+                "parameters": [
+                    {
+                        "description": "Code Clean Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CodeClean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
         "/ai/etl": {
             "post": {
                 "description": "Perform ETL operations using AI",
@@ -269,6 +316,53 @@ const docTemplate = `{
                         "description": "Success Response",
                         "schema": {
                             "$ref": "#/definitions/api.Response-ai_InfoResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/ai/schema-analyze": {
+            "post": {
+                "description": "Analyze the database schema using AI",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "AI"
+                ],
+                "summary": "Analyze Database Schema",
+                "operationId": "ai-schema-analyze",
+                "parameters": [
+                    {
+                        "description": "Schema Analyze Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ETL"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success Response",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-string"
                         }
                     },
                     "400": {
@@ -1210,6 +1304,49 @@ const docTemplate = `{
                 }
             }
         },
+        "ai.ColumnInfo": {
+            "type": "object",
+            "properties": {
+                "actual_type": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "quality_issues": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "sample_values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "ai.DataCleaningConfig": {
+            "type": "object",
+            "properties": {
+                "column_info": {
+                    "$ref": "#/definitions/ai.ColumnInfo"
+                },
+                "column_name": {
+                    "type": "string"
+                },
+                "user_prompt": {
+                    "type": "string"
+                }
+            }
+        },
         "ai.FeedBack": {
             "type": "object",
             "properties": {
@@ -1482,6 +1619,23 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/enum.ChartType"
                     }
+                }
+            }
+        },
+        "dto.CodeClean": {
+            "type": "object",
+            "required": [
+                "category_id"
+            ],
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "config": {
+                    "$ref": "#/definitions/ai.DataCleaningConfig"
+                },
+                "thread_id": {
+                    "type": "string"
                 }
             }
         },

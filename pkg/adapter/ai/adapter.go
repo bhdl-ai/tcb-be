@@ -24,6 +24,8 @@ type Adapter interface {
 	FeedBack(ctx context.Context, data FeedBack) (any, error)
 	Inference(ctx context.Context, data Inference) (any, error)
 	Info(ctx context.Context) (*InfoResponse, error)
+	SchemaAnalyze(ctx context.Context, data SchemaAnalysis) (chan SSE, chan struct{}, error)
+	CodeClean(ctx context.Context, data CodeClean) (chan SSE, chan struct{}, error)
 }
 
 const (
@@ -35,6 +37,8 @@ const (
 	infoEndpoint               = "/info"
 	explainEndpoint            = "/explain_model_agent/stream"
 	etlEndpoint                = "/etl/clean/stream"
+	schemaAnalyzeEndpoint      = "/etl/schema_analysis_agent/stream"
+	codeCleanEndpoint          = "/etl/get_code_cleaning/stream"
 )
 
 type aiAdapter struct {
@@ -168,5 +172,15 @@ func (a *aiAdapter) Explain(ctx context.Context, data ExplainModel) (chan SSE, c
 
 func (a *aiAdapter) ETL(ctx context.Context, data ETL) (chan SSE, chan struct{}, error) {
 	url := a.conf.BaseURL + etlEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) SchemaAnalyze(ctx context.Context, data SchemaAnalysis) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + schemaAnalyzeEndpoint
+	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
+}
+
+func (a *aiAdapter) CodeClean(ctx context.Context, data CodeClean) (chan SSE, chan struct{}, error) {
+	url := a.conf.BaseURL + codeCleanEndpoint
 	return sendSSERequest(ctx, a.client, http.MethodPost, url, data)
 }

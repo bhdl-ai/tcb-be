@@ -105,3 +105,32 @@ type ETL struct {
 	ThreadID string `json:"thread_id"`
 	Columns  []Col  `json:"columns"`
 }
+
+type SchemaAnalysis struct {
+	ETL
+}
+
+type ColumnInfo struct {
+	ActualType    string   `json:"actual_type"`
+	Description   string   `json:"description"`
+	Patterns      []string `json:"patterns"`
+	QualityIssues []string `json:"quality_issues"`
+	SampleValues  []string `json:"sample_values"`
+}
+
+type DataCleaningConfig struct {
+	ColumnInfo ColumnInfo `json:"column_info"`
+	ColumnName string     `json:"column_name"`
+	UserPrompt string     `json:"user_prompt"`
+}
+
+type CodeClean struct {
+	Message            string             `json:"message"`
+	Model              string             `json:"model"`
+	ThreadId           string             `json:"thread_id"`
+	UserId             string             `json:"user_id"`
+	AgentConfig        map[string]any     `json:"agent_config"`
+	CategoryConfig     map[string]any     `json:"category_config"`
+	StreamTokens       bool               `json:"stream_tokens"`
+	DataCleaningConfig DataCleaningConfig `json:"data_cleaning_config"`
+}

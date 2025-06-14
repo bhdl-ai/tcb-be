@@ -108,3 +108,26 @@ func (e ETL) ToAIRequest(cols []DBCol) ai.ETL {
 		}),
 	}
 }
+
+type CodeClean struct {
+	ThreadID   string `json:"thread_id"`
+	CategoryID string `json:"category_id" validate:"required"`
+	Config     ai.DataCleaningConfig
+}
+
+func (c CodeClean) ToAIRequest() ai.CodeClean {
+	return ai.CodeClean{
+		Message:  "",
+		Model:    enum.DefaultModel,
+		ThreadId: c.ThreadID,
+		UserId:   "",
+		AgentConfig: map[string]any{
+			"spicy_level": 0.8,
+		},
+		CategoryConfig: map[string]any{
+			"category_id": c.CategoryID,
+		},
+		StreamTokens:       true,
+		DataCleaningConfig: c.Config,
+	}
+}

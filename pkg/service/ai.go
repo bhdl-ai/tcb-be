@@ -27,6 +27,8 @@ type AIService interface {
 	Inference(ctx context.Context, req ai.Inference) (api.IResponse, error)
 	Info(ctx context.Context) (api.IResponse, error)
 	ETL(c echo.Context, req dto.ETL) (api.IResponse, error)
+	SchemaAnalyze(c echo.Context, req dto.ETL) (api.IResponse, error)
+	CodeClean(c echo.Context, req dto.CodeClean) (api.IResponse, error)
 }
 
 type aiService struct {
@@ -119,6 +121,36 @@ func (a *aiService) historyHandler(ctx context.Context, threadID string) func(da
 		}
 		return nil
 	}
+}
+
+func (a *aiService) SchemaAnalyze(c echo.Context, req dto.ETL) (api.IResponse, error) {
+	schema, err := a.schemaExtractService.ExtractSchemaInternal(req.ExtractSchema)
+	if err != nil {
+		return nil, err
+	}
+	tb := schema.Tables[req.Table]
+	if tb == nil {
+		return nil, errors.BadRequest("table %s not found in schema", req.Table)
+	}
+	ctx := c.Request().Context()
+	w := c.Response()
+	sseChan, closeChan, err := a.aiAdapter.SchemaAnalyze(ctx, ai.SchemaAnalysis{ETL: req.ToAIRequest(tb.Columns)})
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call aiAdapter.SchemaAnalyze", "error", err)
+		return nil, err
+	}
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
+}
+
+func (a *aiService) CodeClean(c echo.Context, req dto.CodeClean) (api.IResponse, error) {
+	ctx := c.Request().Context()
+	w := c.Response()
+	sseChan, closeChan, err := a.aiAdapter.CodeClean(ctx, req.ToAIRequest())
+	if err != nil {
+		slog.ErrorContext(ctx, "error when call aiAdapter.FeatureSelect", "error", err)
+		return nil, err
+	}
+	return sseWrite(w, sseChan, closeChan, a.historyHandler(ctx, req.ThreadID))
 }
 
 func (a *aiService) ETL(c echo.Context, req dto.ETL) (api.IResponse, error) {
