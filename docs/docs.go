@@ -476,6 +476,53 @@ const docTemplate = `{
                 }
             }
         },
+        "/category/field/{field}/weight": {
+            "put": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Category"
+                ],
+                "summary": "Edit likelihood weight",
+                "operationId": "edit-likelihood-weight",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Field",
+                        "name": "field",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Edit likelihood weight request",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.EditLikelihoodWeight"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-dto_LikelihoodWeight"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-dto_LikelihoodWeight"
+                        }
+                    }
+                }
+            }
+        },
         "/category/score-boost": {
             "get": {
                 "consumes": [
@@ -520,6 +567,55 @@ const docTemplate = `{
                         "description": "Bad Request",
                         "schema": {
                             "$ref": "#/definitions/api.Response-array_dto_CategoryScoreBoost"
+                        }
+                    }
+                }
+            }
+        },
+        "/category/weight": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Category"
+                ],
+                "summary": "List likelihood weights",
+                "operationId": "list-likelihood-weights",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Field filter",
+                        "name": "field",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_LikelihoodWeight"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_LikelihoodWeight"
                         }
                     }
                 }
@@ -1604,6 +1700,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_LikelihoodWeight": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.LikelihoodWeight"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_Product": {
             "type": "object",
             "properties": {
@@ -1666,6 +1776,17 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/dto.File"
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "api.Response-dto_LikelihoodWeight": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.LikelihoodWeight"
                 },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
@@ -1946,13 +2067,7 @@ const docTemplate = `{
         },
         "dto.EditCategoryScoreBoost": {
             "type": "object",
-            "required": [
-                "categoryID"
-            ],
             "properties": {
-                "categoryID": {
-                    "type": "string"
-                },
                 "cross_sell": {
                     "type": "number"
                 },
@@ -1969,6 +2084,17 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "risk": {
+                    "type": "number"
+                }
+            }
+        },
+        "dto.EditLikelihoodWeight": {
+            "type": "object",
+            "required": [
+                "weight"
+            ],
+            "properties": {
+                "weight": {
                     "type": "number"
                 }
             }
@@ -2161,6 +2287,17 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "dto.LikelihoodWeight": {
+            "type": "object",
+            "properties": {
+                "field": {
+                    "type": "string"
+                },
+                "weight": {
+                    "type": "number"
                 }
             }
         },

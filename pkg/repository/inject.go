@@ -12,4 +12,5 @@ func Inject(di do.Injector) {
 	do.Provide(di, NewCategoryRepository)
 	do.Provide(di, NewHistoryRepository)
 	do.Provide(di, NewCategoryScoreBoostRepository)
+	do.Provide(di, NewLikelihoodWeightRepository)
 }

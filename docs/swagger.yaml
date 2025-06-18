@@ -140,6 +140,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_LikelihoodWeight:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.LikelihoodWeight'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_Product:
     properties:
       data:
@@ -181,6 +190,13 @@ definitions:
     properties:
       data:
         $ref: '#/definitions/dto.File'
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
+  api.Response-dto_LikelihoodWeight:
+    properties:
+      data:
+        $ref: '#/definitions/dto.LikelihoodWeight'
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
@@ -367,8 +383,6 @@ definitions:
     type: object
   dto.EditCategoryScoreBoost:
     properties:
-      categoryID:
-        type: string
       cross_sell:
         type: number
       historical_cvr:
@@ -381,8 +395,13 @@ definitions:
         type: number
       risk:
         type: number
+    type: object
+  dto.EditLikelihoodWeight:
+    properties:
+      weight:
+        type: number
     required:
-    - categoryID
+    - weight
     type: object
   dto.ExplainModel:
     properties:
@@ -511,6 +530,13 @@ definitions:
     required:
     - content
     - type
+    type: object
+  dto.LikelihoodWeight:
+    properties:
+      field:
+        type: string
+      weight:
+        type: number
     type: object
   dto.Product:
     properties:
@@ -994,6 +1020,37 @@ paths:
       summary: Edit category score boost
       tags:
       - Category
+  /category/field/{field}/weight:
+    put:
+      consumes:
+      - application/json
+      operationId: edit-likelihood-weight
+      parameters:
+      - description: Field
+        in: path
+        name: field
+        required: true
+        type: string
+      - description: Edit likelihood weight request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditLikelihoodWeight'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-dto_LikelihoodWeight'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-dto_LikelihoodWeight'
+      summary: Edit likelihood weight
+      tags:
+      - Category
   /category/score-boost:
     get:
       consumes:
@@ -1024,6 +1081,38 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-array_dto_CategoryScoreBoost'
       summary: List category score boosts
+      tags:
+      - Category
+  /category/weight:
+    get:
+      consumes:
+      - application/json
+      operationId: list-likelihood-weights
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Field filter
+        in: query
+        name: field
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_LikelihoodWeight'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_LikelihoodWeight'
+      summary: List likelihood weights
       tags:
       - Category
   /chart:

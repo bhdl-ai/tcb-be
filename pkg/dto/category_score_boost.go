@@ -27,7 +27,7 @@ func (l ListCategoryScoreBoost) Query() query.Applier {
 }
 
 type EditCategoryScoreBoost struct {
-	CategoryID    string  `param:"category_id" validate:"required"`
+	CategoryID    string  `param:"category_id" validate:"required" json:"-"`
 	Revenue       float64 `json:"revenue"`
 	CrossSell     float64 `json:"cross_sell"`
 	Priority      float64 `json:"priority"`
