@@ -476,6 +476,102 @@ const docTemplate = `{
                 }
             }
         },
+        "/category/score-boost": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Category"
+                ],
+                "summary": "List category score boosts",
+                "operationId": "list-category-score-boosts",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Category ID filter",
+                        "name": "category_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_CategoryScoreBoost"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_CategoryScoreBoost"
+                        }
+                    }
+                }
+            }
+        },
+        "/category/{category_id}/score-boost": {
+            "put": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Category"
+                ],
+                "summary": "Edit category score boost",
+                "operationId": "edit-category-score-boost",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Category ID",
+                        "name": "category_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Edit category score boost request",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.EditCategoryScoreBoost"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_CategoryScoreBoost"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.Response-array_dto_CategoryScoreBoost"
+                        }
+                    }
+                }
+            }
+        },
         "/chart": {
             "post": {
                 "description": "Get chart by feature",
@@ -1452,6 +1548,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_CategoryScoreBoost": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.CategoryScoreBoost"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_ChartData": {
             "type": "object",
             "properties": {
@@ -1592,6 +1702,38 @@ const docTemplate = `{
                 },
                 "metadata": {
                     "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
+        "dto.CategoryScoreBoost": {
+            "type": "object",
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "integer"
+                },
+                "cross_sell": {
+                    "type": "number"
+                },
+                "historical_cvr": {
+                    "type": "number"
+                },
+                "priority": {
+                    "type": "number"
+                },
+                "quota": {
+                    "type": "number"
+                },
+                "revenue": {
+                    "type": "number"
+                },
+                "risk": {
+                    "type": "number"
+                },
+                "updated_at": {
+                    "type": "integer"
                 }
             }
         },
@@ -1799,6 +1941,35 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "dto.EditCategoryScoreBoost": {
+            "type": "object",
+            "required": [
+                "categoryID"
+            ],
+            "properties": {
+                "categoryID": {
+                    "type": "string"
+                },
+                "cross_sell": {
+                    "type": "number"
+                },
+                "historical_cvr": {
+                    "type": "number"
+                },
+                "priority": {
+                    "type": "number"
+                },
+                "quota": {
+                    "type": "number"
+                },
+                "revenue": {
+                    "type": "number"
+                },
+                "risk": {
+                    "type": "number"
                 }
             }
         },

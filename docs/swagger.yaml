@@ -104,6 +104,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_CategoryScoreBoost:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.CategoryScoreBoost'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_ChartData:
     properties:
       data:
@@ -195,6 +204,27 @@ definitions:
         type: string
       metadata:
         $ref: '#/definitions/api.Metadata'
+    type: object
+  dto.CategoryScoreBoost:
+    properties:
+      category_id:
+        type: string
+      created_at:
+        type: integer
+      cross_sell:
+        type: number
+      historical_cvr:
+        type: number
+      priority:
+        type: number
+      quota:
+        type: number
+      revenue:
+        type: number
+      risk:
+        type: number
+      updated_at:
+        type: integer
     type: object
   dto.ChartData:
     properties:
@@ -334,6 +364,25 @@ definitions:
     - dsn
     - table
     - type
+    type: object
+  dto.EditCategoryScoreBoost:
+    properties:
+      categoryID:
+        type: string
+      cross_sell:
+        type: number
+      historical_cvr:
+        type: number
+      priority:
+        type: number
+      quota:
+        type: number
+      revenue:
+        type: number
+      risk:
+        type: number
+    required:
+    - categoryID
     type: object
   dto.ExplainModel:
     properties:
@@ -912,6 +961,69 @@ paths:
           schema:
             $ref: '#/definitions/api.Response-array_string'
       summary: List categories
+      tags:
+      - Category
+  /category/{category_id}/score-boost:
+    put:
+      consumes:
+      - application/json
+      operationId: edit-category-score-boost
+      parameters:
+      - description: Category ID
+        in: path
+        name: category_id
+        required: true
+        type: string
+      - description: Edit category score boost request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditCategoryScoreBoost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_CategoryScoreBoost'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_CategoryScoreBoost'
+      summary: Edit category score boost
+      tags:
+      - Category
+  /category/score-boost:
+    get:
+      consumes:
+      - application/json
+      operationId: list-category-score-boosts
+      parameters:
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Category ID filter
+        in: query
+        name: category_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_CategoryScoreBoost'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Response-array_dto_CategoryScoreBoost'
+      summary: List category score boosts
       tags:
       - Category
   /chart:

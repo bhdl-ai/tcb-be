@@ -12,6 +12,7 @@ type Cache[T any] interface {
 	Set(key string, value T)
 	SetDuration(key string, value T, dur time.Duration)
 	Get(key string) (T, bool)
+	GetOrCreate(key string, createFunc func() (T, error)) (T, error)
 	Keys() []string
 	Delete(key string)
 }
@@ -112,6 +113,25 @@ func (c *cache[T]) Get(key string) (T, bool) {
 		return c.empty, false
 	}
 	return item.Value, true
+}
+
+func (c *cache[T]) GetOrCreate(key string, createFunc func() (T, error)) (T, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	item, ok := c.mem[key]
+	if ok && !item.Expired() {
+		return item.Value, nil
+	}
+	value, err := createFunc()
+	if err != nil {
+		return c.empty, err
+	}
+	c.mem[key] = &cacheItem[T]{
+		Key:       key,
+		Value:     value,
+		ExpiredAt: time.Now().Add(c.defaultDuration),
+	}
+	return value, nil
 }
 
 func (c *cache[T]) Keys() []string {

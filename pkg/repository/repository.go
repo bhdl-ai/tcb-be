@@ -44,8 +44,9 @@ func NewRepository[T any](di do.Injector) (Repository[T], error) {
 	if err != nil {
 		return Repository[T]{}, err
 	}
-	var m T
-	return Repository[T]{conn.DB()}, conn.DB().AutoMigrate(m)
+	//var m T
+	//return Repository[T]{conn.DB()}, conn.DB().AutoMigrate(m)
+	return Repository[T]{conn.DB()}, nil
 }
 
 func (r *Repository[T]) DB(ctx context.Context) *gorm.DB {
