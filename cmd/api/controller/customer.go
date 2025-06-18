@@ -101,13 +101,13 @@ func (c *customerController) List(e echo.Context) error {
 //	@Tags			Customer
 //	@Accept			json
 //	@Produce		json
-//	@Param			page		query		int							false	"Page number (default 1)"
-//	@Param			pageSize	query		int							false	"Number of items per page (default 10)"
-//	@Param			user_id		path		string						false	"Customer ID to filter by"
-//	@Param			likelihood	query		float64						false	"Likelihood threshold for recommendations"
-//	@Success		200			{object}	api.Response[[]dto.Product]	"Success Response"
-//	@Failure		400			{object}	api.Response[string]		"Bad Request"
-//	@Failure		500			{object}	api.Response[string]		"Internal Server Error"
+//	@Param			page		query		int												false	"Page number (default 1)"
+//	@Param			pageSize	query		int												false	"Number of items per page (default 10)"
+//	@Param			user_id		path		string											false	"Customer ID to filter by"
+//	@Param			likelihood	query		float64											false	"Likelihood threshold for recommendations"
+//	@Success		200			{object}	api.Response[[]dto.CustomerProductLikelihood]	"Success Response"
+//	@Failure		400			{object}	api.Response[string]							"Bad Request"
+//	@Failure		500			{object}	api.Response[string]							"Internal Server Error"
 //	@Router			/customer/{user_id}/recommend [get]
 func (c *customerController) Recommend(e echo.Context) error {
 	return api.Execute(e, c.customerService.Recommend)

@@ -131,6 +131,15 @@ definitions:
       metadata:
         $ref: '#/definitions/api.Metadata'
     type: object
+  api.Response-array_dto_CustomerProductLikelihood:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.CustomerProductLikelihood'
+        type: array
+      metadata:
+        $ref: '#/definitions/api.Metadata'
+    type: object
   api.Response-array_dto_History:
     properties:
       data:
@@ -351,6 +360,28 @@ definitions:
       user_id:
         type: string
       weather:
+        type: string
+    type: object
+  dto.CustomerProductLikelihood:
+    properties:
+      boosted_likelihood:
+        type: number
+      category_id:
+        type: string
+      created_at:
+        type: integer
+      likelihood:
+        type: number
+      metadata:
+        additionalProperties: {}
+        type: object
+      model_id:
+        type: string
+      product:
+        $ref: '#/definitions/dto.Product'
+      product_id:
+        type: string
+      user_id:
         type: string
     type: object
   dto.DBCol:
@@ -1407,7 +1438,7 @@ paths:
         "200":
           description: Success Response
           schema:
-            $ref: '#/definitions/api.Response-array_dto_Product'
+            $ref: '#/definitions/api.Response-array_dto_CustomerProductLikelihood'
         "400":
           description: Bad Request
           schema:

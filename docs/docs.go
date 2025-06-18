@@ -1108,7 +1108,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success Response",
                         "schema": {
-                            "$ref": "#/definitions/api.Response-array_dto_Product"
+                            "$ref": "#/definitions/api.Response-array_dto_CustomerProductLikelihood"
                         }
                     },
                     "400": {
@@ -1686,6 +1686,20 @@ const docTemplate = `{
                 }
             }
         },
+        "api.Response-array_dto_CustomerProductLikelihood": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.CustomerProductLikelihood"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/api.Metadata"
+                }
+            }
+        },
         "api.Response-array_dto_History": {
             "type": "object",
             "properties": {
@@ -2019,6 +2033,39 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "weather": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CustomerProductLikelihood": {
+            "type": "object",
+            "properties": {
+                "boosted_likelihood": {
+                    "type": "number"
+                },
+                "category_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "integer"
+                },
+                "likelihood": {
+                    "type": "number"
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "model_id": {
+                    "type": "string"
+                },
+                "product": {
+                    "$ref": "#/definitions/dto.Product"
+                },
+                "product_id": {
+                    "type": "string"
+                },
+                "user_id": {
                     "type": "string"
                 }
             }
