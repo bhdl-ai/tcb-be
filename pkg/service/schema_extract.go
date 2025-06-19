@@ -60,6 +60,9 @@ func (s *schemaExtractService) ExtractTable(ctx context.Context, req dto.Extract
 		}
 		res = append(res, now)
 	}
+	if len(res) > 0 {
+		res = res[1:]
+	}
 	return api.Success(res).WithPagination(p).WithMessage("ok"), nil
 }
 
