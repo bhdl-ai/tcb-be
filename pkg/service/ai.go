@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
-	"math/rand/v2"
 	"time"
 
 	"github.com/labstack/echo/v4"
@@ -59,7 +58,6 @@ func sseWrite(w *echo.Response, sseChan chan ai.SSE, close chan struct{}, handle
 		case <-close:
 			return api.Success("ok"), nil
 		case sse := <-sseChan:
-			time.Sleep(3 + time.Millisecond*time.Duration(rand.IntN(3)))
 			data := dto.SSE{
 				Event: sse.Type,
 				Data:  sse.Content,
