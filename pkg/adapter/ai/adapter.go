@@ -107,7 +107,7 @@ func sendSSERequest(ctx context.Context, client *http.Client, method, url string
 		return nil, nil, errors.New("status code : %v", resp.StatusCode)
 	}
 
-	sseChan := make(chan SSE)
+	sseChan := make(chan SSE, 100)
 	doneChan := make(chan struct{})
 
 	go func() {
